@@ -1,6 +1,82 @@
 import { FormEvent, ReactNode, createContext, useContext, useEffect, useState, useRef } from "react";
 import logoImg from "./images/logo.png";
 
+
+
+// 👇 استيراد صورة المدير التنفيذي 👇
+import ceoImg from "./images/الفريق التنفيذي/المدير التنفيذي.jpeg";
+
+
+
+// 👇 استيراد صور القطاع السكني 👇
+import villaImg1 from "./images/قطاع سكني/فيلا  د منير الغرايبة/1.jpeg";
+import villaImg2 from "./images/قطاع سكني/فيلا  د منير الغرايبة/2.jpeg";
+import villaImg3 from "./images/قطاع سكني/فيلا  د منير الغرايبة/3.jpeg";
+
+
+
+// 👇 استيراد صور القطاع المصرفي البنك الإسلامي الأردني 👇
+import bankImg1 from "./images/قطاع مصرفي/البنك الاسلامي/night.png";
+import bankImg2 from "./images/قطاع مصرفي/البنك الاسلامي/office.png";
+import bankImg3 from "./images/قطاع مصرفي/البنك الاسلامي/البنك الأسلامي الأردني.png";
+
+
+
+
+// 👇 القطاع التعليمي استيراد صور مدرسة زينب الثانوية للبنات 👇
+import eduImg1 from "./images/قطاع تعليمي/مدرسة زينب الثانوية للبنات/44.jpeg";
+import eduImg2 from "./images/قطاع تعليمي/مدرسة زينب الثانوية للبنات/45.jpeg";
+import eduImg3 from "./images/قطاع تعليمي/مدرسة زينب الثانوية للبنات/46.jpeg";
+import eduImg4 from "./images/قطاع تعليمي/مدرسة زينب الثانوية للبنات/47.jpeg";
+import eduImg5 from "./images/قطاع تعليمي/مدرسة زينب الثانوية للبنات/48.jpeg";
+
+
+
+// 👇 استيراد صور مدرسة طارق بن زياد 👇
+import tariqImg1 from "./images/قطاع تعليمي/مدرسة طارق بن زياد/ساحه.jpeg";
+import tariqImg2 from "./images/قطاع تعليمي/مدرسة طارق بن زياد/مدرسة طارق بن زياد.jpeg";
+import tariqImg3 from "./images/قطاع تعليمي/مدرسة طارق بن زياد/مدرسه شيب.jpeg";
+import tariqImg4 from "./images/قطاع تعليمي/مدرسة طارق بن زياد/مدرسه.jpeg";
+import tariqImg5 from "./images/قطاع تعليمي/مدرسة طارق بن زياد/مدرسه.jpeg"; 
+
+
+
+
+// 👇 استيراد صور القطاع الصحي (مركز الرقيم) 👇
+import healthImg1 from "./images/قطاع صحي/مركز الرقيم الصحي/مركز الرقيم الصحي.jpeg";
+import healthImg2 from "./images/قطاع صحي/مركز الرقيم الصحي/مركز الرقيم صحي الشامل.jpeg";
+import healthImg3 from "./images/قطاع صحي/مركز الرقيم الصحي/يسار.jpeg";
+
+
+
+// 👇 استيراد صور مركز سيحان الصحي 👇
+import sahjanImg1 from "./images/قطاع صحي/سيحان/مركز سيحان الصحي.jpeg";
+import sahjanImg2 from "./images/قطاع صحي/سيحان/2222.jpeg";
+import sahjanImg3 from "./images/قطاع صحي/سيحان/33333.jpeg";
+
+
+
+
+
+// 👇 استيراد صور القطاع الحكومي سكن قضاه معان 👇
+import resImg1 from "./images/قطاع حكومي/سكن قضاة معان/front.jpeg";
+import resImg2 from "./images/قطاع حكومي/سكن قضاة معان/frontbuild.jpg";
+import resImg3 from "./images/قطاع حكومي/سكن قضاة معان/rightbuild.jpg";
+import resImg4 from "./images/قطاع حكومي/سكن قضاة معان/rightbuildd.jpg";
+
+
+
+
+// 👇 استيراد صور القطاع الحكومي (نون) 👇
+import govImg1 from "./images/قطاع حكومي/نون/11.jpeg";
+import govImg2 from "./images/قطاع حكومي/نون/12.jpeg";
+import govImg3 from "./images/قطاع حكومي/نون/13.jpeg";
+import govImg4 from "./images/قطاع حكومي/نون/14.jpeg";
+
+
+
+
+
 type Lang = "en" | "ar";
 type IconName =
   | "arrow" | "building" | "check" | "chevron" | "close" | "crane" | "download"
@@ -232,10 +308,10 @@ const dictionary = {
     privacyPolicy: "Privacy Policy", termsConditions: "Terms & Conditions",
     madeForProgress: "Made for progress.",
     // Category labels
-    catAll: "All", catResidential: "Residential", catCommercial: "Commercial",
-    catIndustrial: "Industrial", catInfrastructure: "Infrastructure",
+    catAll: "All", catResidential: "Residential Sector", catCommercial: "Banking Sector",
+    catIndustrial: "Educational Sector", catInfrastructure: "Health Sector",
     catHospitality: "Hospitality", catHealthcare: "Healthcare",
-    catEducation: "Education", catGovernment: "Government",
+    catEducation: "Education", catGovernment: "Government Sector",
     catCompleted: "Completed", catOngoing: "Ongoing", catUpcoming: "Upcoming",
     jordan: "Jordan", saudiArabia: "Saudi Arabia", riyadh: "Riyadh", jeddah: "Jeddah",
     dammam: "Dammam", alKhobar: "Al Khobar",
@@ -466,10 +542,10 @@ const dictionary = {
     privacyPolicy: "سياسة الخصوصية", termsConditions: "الشروط والأحكام",
     madeForProgress: "صُنع من أجل التقدم.",
     // Category labels
-    catAll: "الكل", catResidential: "سكني", catCommercial: "تجاري",
-    catIndustrial: "صناعي", catInfrastructure: "بنية تحتية",
+    catAll: "الكل", catResidential: "قطاع سكني", catCommercial: "قطاع مصرفي",
+    catIndustrial: "قطاع تعليمي", catInfrastructure: "قطاع صحي",
     catHospitality: "ضيافة", catHealthcare: "رعاية صحية",
-    catEducation: "تعليم", catGovernment: "حكومي",
+    catEducation: "تعليم", catGovernment: "قطاع حكومي",
     catCompleted: "مكتمل", catOngoing: "قيد التنفيذ", catUpcoming: "قادم",
     jordan: "المملكة الاردنية الهاشمية", amman: "عمان",
     Irbid: "اربد", alKhobar: "الخبر",
@@ -505,28 +581,218 @@ type Project = {
   year: string;
   status: Record<Lang, string>;
   image: string;
+  album?: Record<Lang, string>; // 👈 أضفنا هذا السطر
 };
 
 const projects: Project[] = [
-  { name: { en: "Al Waha Business District", ar: "حي الواحة التجاري" },
-    place: { en: "Amman", ar: "عمان" }, type: { en: "Commercial", ar: "تجاري" },
-    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: images.commercial },
-  { name: { en: "North Riyadh Residences", ar: "مساكن شمال عمان" },
-    place: { en: "Amman", ar: "عمان" }, type: { en: "Residential", ar: "سكني" },
-    year: "2025", status: { en: "Ongoing", ar: "قيد التنفيذ" }, image: images.residential },
-  { name: { en: "Industrial Logistics Hub", ar: "مركز الخدمات اللوجستية الصناعي" },
-    place: { en: "Irbid", ar: "اربد" }, type: { en: "Industrial", ar: "صناعي" },
-    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: images.concrete },
-  { name: { en: "Civic Administration Center", ar: "مركز الإدارة المدنية" },
-    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "حكومي" },
-    year: "2025", status: { en: "Ongoing", ar: "قيد التنفيذ" }, image: images.civic },
-  { name: { en: "Eastern Utilities Corridor", ar: "ممر المرافق الشرقي" },
-    place: { en: "Al Khobar", ar: "الخبر" }, type: { en: "Infrastructure", ar: "بنية تحتية" },
-    year: "2023", status: { en: "Completed", ar: "مكتمل" }, image: images.detail },
-  { name: { en: "Meridian Medical Campus", ar: "مجمع ميريديان الطبي" },
-    place: { en: "Amman", ar: "عمان" }, type: { en: "Healthcare", ar: "رعاية صحية" },
-    year: "2026", status: { en: "Upcoming", ar: "قادم" }, image: images.construction },
+  
+
+  // 👇 المشاريع السكنية باستخدام الصور الأربعة 👇
+
+
+    // 👇 فيلا د. منير الغرابية 👇
+
+  // الصورة الأولى (المميزة - تظهر في الرئيسية فقط)
+  { name: { en: "Al-Gharabieh Villa", ar: "فيلا" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Residential", ar: "قطاع سكني" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: villaImg1, featured: true },
+
+  // الصورة الثانية (تظهر في صفحة مشاريعنا فقط)
+  { name: { en: "Al-Gharabieh Villa - View 2", ar: "فيلا - منظر 2" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Residential", ar: "قطاع سكني" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: villaImg2 },
+
+  // الصورة الثالثة (تظهر في صفحة مشاريعنا فقط)
+  { name: { en: "Al-Gharabieh Villa - View 3", ar: "فيلا - منظر 3" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Residential", ar: "قطاع سكني" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: villaImg3 },
+
+     // 👆 نهاية المشاريع السكنية 👆
+
+
+
+
+       // 👇 مشاريع البنك الإسلامي الأردني (القطاع المصرفي) 👇
+
+     // الصورة المميزة (تظهر في الصفحة الرئيسية فقط)
+  { name: { en: "Jordan Islamic Bank", ar: "البنك الإسلامي الأردني" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Banking", ar: "قطاع مصرفي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: bankImg3, featured: true },
+
+  // الصورة الثانية (تظهر في صفحة مشاريعنا فقط)
+  { name: { en: "Jordan Islamic Bank - Night View", ar: "البنك الإسلامي الأردني" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Banking", ar: "قطاع مصرفي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: bankImg1 },
+
+  // الصورة الثالثة (تظهر في صفحة مشاريعنا فقط)
+  { name: { en: "Jordan Islamic Bank - Office", ar: "البنك الإسلامي الأردني" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Banking", ar: "قطاع مصرفي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: bankImg2 },
+
+
+
+
+
+
+      // 👇 مشاريع مدرسة زينب الثانوية للبنات (القطاع التعليمي) 👇
+
+  // الصورة المميزة (تظهر في الصفحة الرئيسية فقط)
+  { name: { en: "Zainab Secondary School for Girls", ar: "مدرسة زينب الثانوية للبنات" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Educational", ar: "قطاع تعليمي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: eduImg3, featured: true },
+
+  // باقي الصور (تظهر في صفحة مشاريعنا فقط)
+  { name: { en: "Zainab Secondary School - View 1", ar: "مدرسة زينب الثانوية للبنات" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Educational", ar: "قطاع تعليمي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: eduImg1 },
+
+  { name: { en: "Zainab Secondary School - View 2", ar: "مدرسة زينب الثانوية للبنات" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Educational", ar: "قطاع تعليمي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: eduImg2 },
+
+  { name: { en: "Zainab Secondary School - View 4", ar: "مدرسة زينب الثانوية للبنات" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Educational", ar: "قطاع تعليمي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: eduImg4 },
+
+  { name: { en: "Zainab Secondary School - View 5", ar: "مدرسة زينب الثانوية للبنات" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Educational", ar: "قطاع تعليمي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: eduImg5 },
+
+
+
+
+
+
+      // 👇 مشاريع مدرسة طارق بن زياد (القطاع التعليمي) 👇
+
+  // الصورة المميزة (تظهر في الصفحة الرئيسية فقط)
+  { name: { en: "Tariq Bin Ziyad School", ar: "مدرسة طارق بن زياد" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Educational", ar: "قطاع تعليمي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: tariqImg2, featured: true },
+
+  // باقي الصور (تظهر في صفحة مشاريعنا فقط)
+  { name: { en: "Tariq Bin Ziyad School - Courtyard", ar: "مدرسة طارق بن زياد" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Educational", ar: "قطاع تعليمي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: tariqImg1 },
+
+  { name: { en: "Tariq Bin Ziyad School - View 2", ar: "مدرسة طارق بن زياد" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Educational", ar: "قطاع تعليمي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: tariqImg3 },
+
+  { name: { en: "Tariq Bin Ziyad School - View 3", ar: "مدرسة طارق بن زياد" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Educational", ar: "قطاع تعليمي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: tariqImg4 },
+
+  { name: { en: "Tariq Bin Ziyad School - View 4", ar: "مدرسة طارق بن زياد" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Educational", ar: "قطاع تعليمي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: tariqImg5 },
+
+
+    
+
+
+      // 👇 مشاريع القطاع الصحي (مركز الرقيم) 👇
+
+  // الصورة المميزة (تظهر في الصفحة الرئيسية فقط)
+  { name: { en: "Al-Raqeem Health Center - North", ar: "مركز الرقيم الصحي الشامل" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Health", ar: "قطاع صحي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: healthImg2, featured: true },
+
+  // الصورة الثانية (تظهر في صفحة مشاريعنا فقط)
+  { name: { en: "Al-Raqeem Health Center", ar: " مركز الرقيم الصحي الشامل" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Health", ar: "قطاع صحي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: healthImg1 },
+
+  // الصورة الثالثة (تظهر في صفحة مشاريعنا فقط)
+  { name: { en: "Zisar Project", ar: "مركز الرقيم الصحي الشامل" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Health", ar: "قطاع صحي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: healthImg3 },
+
+    
+
+
+
+      // 👇 مشاريع مركز سيحان الصحي 👇
+
+  // الصورة المميزة (تظهر في الصفحة الرئيسية فقط)
+  { name: { en: "Sahjan Health Center", ar: "مركز سيحان الصحي" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Health", ar: "قطاع صحي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: sahjanImg1, featured: true },
+
+  // الصورة الثانية (تظهر في صفحة مشاريعنا فقط)
+  { name: { en: "Sahjan Health Center - View 2", ar: "مركز سيحان الصحي" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Health", ar: "قطاع صحي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: sahjanImg2 },
+
+  // الصورة الثالثة (تظهر في صفحة مشاريعنا فقط)
+  { name: { en: "Sahjan Health Center - View 3", ar: "مركز سيحان الصحي" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Health", ar: "قطاع صحي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: sahjanImg3 },
+
+
+
+
+
+
+     // 👇 سكن قضاة معان (قطاع حكومي) 👇
+
+    // 4. الصورة الرابعة
+  { name: { en: "Ma'an Judges Housing - Side View", ar: "سكن قضاة معان" },
+    place: { en: "Ma'an", ar: "معان" }, type: { en: "Government", ar: "قطاع حكومي" }, // 👈 تم التغيير هنا
+    year: "2025", status: { en: "Ongoing", ar: "قيد التنفيذ" }, image: resImg4 },
+
+    // 1. الصورة الأولى
+  { name: { en: "Ma'an Judges Housing", ar: "سكن قضاة معان" },
+    place: { en: "Ma'an", ar: "معان" }, type: { en: "Government", ar: "قطاع حكومي" }, // 👈 تم التغيير هنا
+    year: "2025", status: { en: "Completed", ar: "مكتمل" }, image: resImg1 },
+
+    // 3. الصورة الثالثة
+  { name: { en: "Ma'an Judges Housing - Right Wing", ar: "سكن قضاة معان" },
+    place: { en: "Ma'an", ar: "معان" }, type: { en: "Government", ar: "قطاع حكومي" }, // 👈 تم التغيير هنا
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: resImg3 },
+
+  // 2. الصورة الثانية (المميزة - تظهر في الرئيسية)
+  { name: { en: "Ma'an Judges Housing - Facade", ar: "سكن قضاة معان" },
+    place: { en: "Ma'an", ar: "معان" }, type: { en: "Government", ar: "قطاع حكومي" }, // 👈 تم التغيير هنا
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: resImg2, featured: true },
+
+
+
+  
+  
+    // 👇 مشاريع القطاع الحكومي (نون) 👇
+
+  // الصورة المميزة (تظهر في الصفحة الرئيسية فقط)
+  { name: { en: "Government Project - Main View", ar: "مشروع حكومي" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: govImg3, featured: true },
+
+  // الصورة الثانية (تظهر في صفحة مشاريعنا فقط)
+  { name: { en: "Government Project - View 1", ar: "مشروع حكومي" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: govImg1 },
+
+  // الصورة الثالثة (تظهر في صفحة مشاريعنا فقط)
+  { name: { en: "Government Project - View 2", ar: "مشروع حكومي" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: govImg2 },
+
+  // الصورة الرابعة (تظهر في صفحة مشاريعنا فقط)
+  { name: { en: "Government Project - View 4", ar: "مشروع حكومي" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: govImg4 },
+
+
+  
+    
 ];
+
+
+
+
+
+
+
 
 // ========== ICON ==========
 function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
@@ -803,7 +1069,7 @@ function Stats() {
   const stats = [
     ["26+", t.statYears],
     ["180+", t.statCompleted],
-    ["08", t.statSectors], 
+    ["05", t.statSectors], 
     ["320+", t.statEngineers]
   ];
   return <section className="stats"><div className="container stats-grid">{stats.map(([n, l]) => <div className="stat" key={l}><strong>{n}</strong><span>{l}</span></div>)}</div></section>;
@@ -851,10 +1117,10 @@ function Home() {
   const t = dictionary[lang];
     const [filter, setFilter] = useState(0);
   // 👇 تم حذف t.catAll و "All" من المصفوفات 👇
-  const filters = [t.catResidential, t.catCommercial, t.catIndustrial, t.catInfrastructure, t.catHospitality, t.catGovernment];
-  const filterValues = ["Residential","Commercial","Industrial","Infrastructure","Hospitality","Government"];
+   const filters = [t.catResidential, t.catCommercial, t.catIndustrial, t.catInfrastructure, t.catGovernment];
+  const filterValues = ["Residential", "Banking", "Educational", "Health", "Government"];
   // 👇 تم تعديل منطق العرض ليعتمد على الفلتر المختار مباشرة 👇
-  const shown = projects.filter((p) => p.type.en === filterValues[filter]).slice(0, 4);
+  const shown = projects.filter((p) => p.type.en === filterValues[filter] && p.featured === true);
   
   return (
     <main>
@@ -902,7 +1168,7 @@ function Home() {
       </section>
 
       {/* 👇 هنا تم إضافة الخط الأسود أعلى قسم المشاريع 👇 */}
-      <section className="section projects-section" style={{ borderTop: "4px solid var(--line)" }}>
+            <section className="section projects-section" style={{ borderTop: "4px solid var(--line)", paddingTop: "90px" }}>
         <div className="container">
           <div className="head-row"><SectionHead eyebrow={t.projectsEyebrow} title={t.projectsTitle} text={t.projectsText} /></div>
           <div className="filter-row" role="tablist">{filters.map((item, i) => <button role="tab" aria-selected={filter === i} className={filter === i ? "active" : ""} onClick={() => setFilter(i)} key={item}>{item}</button>)}</div>
@@ -1086,8 +1352,8 @@ function ProjectsPage({ initialFilter }: { initialFilter?: string | null }) {
   const t = dictionary[lang];
   const [term, setTerm] = useState("");
   
-  const filters = [t.catResidential, t.catCommercial, t.catIndustrial, t.catInfrastructure, t.catHospitality, t.catGovernment];
-  const filterValues = ["Residential", "Commercial", "Industrial", "Infrastructure", "Hospitality", "Government"];
+  const filters = [t.catResidential, t.catCommercial, t.catIndustrial, t.catInfrastructure, t.catGovernment];
+  const filterValues = ["Residential", "Banking", "Educational", "Health", "Government"];
 
   // تعيين الفلتر الافتراضي بناءً على الرابط أو "سكني"
   const [type, setType] = useState(
@@ -1105,14 +1371,22 @@ function ProjectsPage({ initialFilter }: { initialFilter?: string | null }) {
 
   const visible = projects.filter(p => p.type.en === type && p.name[lang].toLowerCase().includes(term.toLowerCase()));
 
+    // تجميع المشاريع حسب اسم الألبوم
+  const groupedProjects = visible.reduce((acc, project) => {
+    const key = project.album ? project.album[lang] : project.name[lang]; // إذا لم يوجد ألبوم، نستخدم اسم المشروع
+    if (!acc[key]) {
+      acc[key] = [];
+    }
+    acc[key].push(project);
+    return acc;
+  }, {} as Record<string, Project[]>);
+
   return (
     <main>
-      <PageHero eyebrow={t.projectsPageEyebrow} title={t.projectsPageTitle} text={t.projectsPageText} image={images.commercial} />
       
-      <section className="section project-listing">
-        <div className="container">
-          
-          <div className="search-bar" style={{ marginBottom: "20px" }}>
+      <section className="section project-listing" style={{ paddingTop: "80px" }}> {/* 👈 تقليل المسافة العلوية للقسم */}
+  <div className="container">
+    <div className="search-bar" style={{ marginBottom: "40px" }}> {/* 👈 تم حذف marginTop لتقليل الفراغ */}
             <label style={{ width: "100%" }}>
               <Icon name="search" />
               <input value={term} onChange={e => setTerm(e.target.value)} placeholder={t.searchProjects} />
@@ -1181,16 +1455,13 @@ function CompanyPage() {
   const lang = useLang();
   const t = dictionary[lang];
   
-  // تعريف الأشخاص مع أدوارهم
-  const maher: [string, string] = ["Maher Al-Rafaiah", t.teamRoles[0]];
-  const sarah: [string, string] = ["Samer Abulawi", t.teamRoles[3]];
-  const khalid: [string, string] = ["Khalid Al-Mansour", t.teamRoles[1]];
-  const omar: [string, string] = ["Omar Al-Harbi", t.teamRoles[2]];
+  // تعريف الأشخاص مع أدوارهم وصورهم (الصورة اختيارية)
+  const maher: [string, string, string] = ["Maher Al-Rafaiah", t.teamRoles[0], ceoImg]; // 👈 ربطنا صورة المدير هنا
+  const sarah: [string, string, string?] = ["Ahmad Mousa", t.teamRoles[3]];
+  const khalid: [string, string, string?] = ["Khalid Al-Mansour", t.teamRoles[1]];
+  const omar: [string, string, string?] = ["Omar Al-Harbi", t.teamRoles[2]];
 
-  // 👇 الترتيب الثابت: من اليسار إلى اليمين (ماهر -> سارة -> خالد -> عمر) 👇
-  // في الإنجليزية نضعهم بالترتيب العادي، وفي العربية نعكس المصفوفة لتبدو بنفس الشكل
-    // 👇 الترتيب ثابت دائماً في كل الأجهزة واللغات 👇
-  const team: [string, string][] = [maher, sarah, khalid, omar];
+  const team: [string, string, string?][] = [maher, sarah, khalid, omar];
 
   return (
     <main>
@@ -1198,13 +1469,40 @@ function CompanyPage() {
       <section className="section">
         <div className="container">
           <SectionHead eyebrow={t.leadershipEyebrow} title={t.leadershipTitle} text={t.leadershipText} />
-          <div className="team-grid">
-            {team.map(([name, role], i) => (
-              <article key={name}>
-                <div className={`portrait portrait-${i}`}><Icon name="users" size={48} /></div>
-                <h3>{name}</h3>
-                <p>{role}</p>
-                <span>{t.execLeadership}</span>
+          <div className="team-grid" style={{ gap: "40px" }}>
+            {team.map(([name, role, img], i) => (
+              <article key={name} style={{ textAlign: 'left', direction: 'ltr' }}>
+                
+                {/* 👇 الحاوية هنا تأخذ كلاسات التصميم الأصلية (portrait) لكي تأخذ نفس المقاس القديم بالزبط 👇 */}
+                <div 
+                  className={`portrait portrait-${i}`} 
+                  style={{ 
+                    display: 'flex', 
+                    justifyContent: 'center', 
+                    alignItems: 'center', 
+                    overflow: 'hidden', // يمنع خروج الصورة عن الإطار
+                    padding: 0 // إزالة أي مسافات داخلية لتملأ الصورة المربع بالكامل
+                  }}
+                >
+                  {img ? (
+                    <img 
+                      src={img} 
+                      alt={name} 
+                      style={{ 
+                        width: '100%', // العرض 100% من المربع
+                        height: '100%', // الطول 100% من المربع
+                        objectFit: 'cover', // لملء المربع بالكامل دون تشويه الصورة
+                        display: 'block'
+                      }} 
+                    />
+                  ) : (
+                    <Icon name="users" size={48} />
+                  )}
+                </div>
+
+                <h3 style={{ textAlign: 'left' }}>{name}</h3>
+                <p style={{ textAlign: 'left' }}>{role}</p>
+                
               </article>
             ))}
           </div>
@@ -1436,13 +1734,13 @@ function Footer() {
           <div style={{ 
             display: "flex", 
             flexDirection: isMobile ? "column" : "row", 
-            gap: isMobile ? "40px" : "150px", // زيادة المسافة بين العمودين ليتناسب مع التوسيط
+            gap: isMobile ? "40px" : "150px", 
             flexWrap: "wrap", 
             justifyContent: "center",
             width: "100%"
           }}>
             
-            {/* العمود الأول: فيسبوك وإنستقرام */}
+            {/* العمود الأول: وسائل التواصل */}
             <div style={{ 
               display: "flex", 
               flexDirection: "column", 
@@ -1462,14 +1760,42 @@ function Footer() {
                 <Icon name="instagram" size={24} /> Instagram
               </a>
 
+              {/* 👇 تم نقل زر الخريطة هنا 👇 */}
+              <a 
+                href="https://maps.app.goo.gl/c3625mLumQZg5YDA9?g_st=afm" 
+                target="_blank" 
+                rel="noreferrer"
+                aria-label="Maps"
+                style={{
+                  display: 'flex', 
+                  alignItems: 'center',
+                  justifyContent: 'flex-start', 
+                  backgroundColor: 'var(--brand)', 
+                  color: 'white',
+                  border: 'none',
+                  borderRadius: '50px', 
+                  padding: '10px 25px', 
+                  cursor: 'pointer',
+                  width: '220px',       
+                  gap: '12px',           
+                  fontWeight: 'bold',
+                  fontSize: '15px',     
+                  textDecoration: 'none',
+                }}
+              >
+                <Icon name="map" size={24} />
+                Maps
+              </a>
+
             </div>
 
-            {/* العمود الثاني: واتساب وهاتف */}
-            <div style={{ 
-              display: "flex", 
-              flexDirection: "column", 
-              gap: isMobile ? "30px" : "40px", 
-              alignItems: "center" 
+
+                        {/* العمود الثاني: وسائل الاتصال */}
+            <div style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: isMobile ? "30px" : "40px",
+              alignItems: "center"
             }}>
               
               <h4 style={{ color: "#d89d67", fontSize: "18px", fontWeight: "bold", margin: "0 0 5px 0", textAlign: "center" }}>
@@ -1484,50 +1810,39 @@ function Footer() {
                 <Icon name="phone" size={24} /> +962 079 5287728
               </a>
 
+                            {/* 👇 زر الإيميل الجديد (بمقاسات موحدة) 👇 */}
+              <a 
+                href="mailto:Eng.maher@rafaiahco.com" 
+                aria-label="Email Us" 
+                style={{ 
+                  display: 'flex', 
+                  alignItems: 'center', 
+                  justifyContent: 'flex-start', 
+                  backgroundColor: '#006611', 
+                  color: 'white', 
+                  border: 'none', 
+                  borderRadius: '50px', 
+                  padding: '10px 25px', 
+                  cursor: 'pointer', 
+                  width: '220px',       
+                  gap: '12px',           
+                  fontWeight: 'bold', 
+                  fontSize: '15px',      
+                  textDecoration: 'none',
+                  height: '44px'         
+                }}
+              >
+                <Icon name="mail" size={24} /> {/* 👈 توحيد حجم الأيقونة */}
+                <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  Eng.maher@rafaiahco.com
+                </span>
+              </a>
+
             </div>
 
+
+
           </div> {/* إغلاق صف الأزرار */}
-
-                   {/* قسم الخريطة (تحت الأزرار في المنتصف) */}
-          <div style={{ 
-            display: "flex", 
-            flexDirection: "column", 
-            alignItems: "center",
-            gap: isMobile ? "30px" : "20px", // 👈 نفس الـ gap الموجود في الأعمدة الأخرى
-            marginTop: isMobile ? "20px" : "10px" // مسافة بسيطة لتفصيل القسم عن الأزرار العلوية
-          }}>
-            
-            {/* 👈 نفس الـ margin الموجود في عناوين الأعمدة الأخرى */}
-            <h4 style={{ color: "#d89d67", fontSize: "18px", fontWeight: "bold", margin: "0 0 5px 0", textAlign: "center" }}>
-              {lang === "ar" ? "موقعنا على الخريطة" : "Our Location on Map"}
-            </h4>
-
-            <a 
-              href="https://maps.app.goo.gl/c3625mLumQZg5YDA9?g_st=afm" 
-              target="_blank" 
-              rel="noreferrer"
-              aria-label="Maps"
-              style={{
-                display: 'flex', 
-                alignItems: 'center',
-                justifyContent: 'flex-start', // 👈 تم التغيير ليتطابق مع محاذاة أيقونة ونص باقي الأزرار
-                backgroundColor: 'var(--brand)', 
-                color: 'white',
-                border: 'none',
-                borderRadius: '50px', 
-                padding: '10px 25px', 
-                cursor: 'pointer',
-                width: '220px',       
-                gap: '12px',           // 👈 تم التغيير ليتطابق مع المسافة بين الأيقونة والنص في باقي الأزرار
-                fontWeight: 'bold',
-                fontSize: '15px',     
-                textDecoration: 'none',
-              }}
-            >
-              <Icon name="map" size={24} />
-              Maps
-            </a>
-          </div>
 
         </div> {/* إغلاق footer-brand */}
 
@@ -1543,7 +1858,7 @@ function Footer() {
           alignItems: "center",
           justifyContent: isMobile ? "center" : "space-between",
           gap: isMobile ? "20px" : "0px",
-          marginTop: "30px" // إضافة مسافة لفصله عن زر الخريطة
+          marginTop: "30px"
         }}
       >
         <span>{t.copyright}</span>

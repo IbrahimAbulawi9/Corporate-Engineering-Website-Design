@@ -1140,5 +1140,97 @@ main, .section, .service-list {
 
 
 
+/* =========================================
+   إصلاحات قوية جداً لشاشات الهواتف المحمولة
+   ========================================= */
+@media (max-width: 768px) {
+  /* إلغاء الـ grid وتحويلها إلى عمود واحد */
+  .service-list article {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    padding: 50px 20px 30px 20px !important; /* زيادة الحشوة العلوية لإفساح مجال للرقم */
+    gap: 15px !important;
+    position: relative !important; /* لكي نتمكن من وضع الرقم في الزاوية */
+    min-height: auto !important;
+  }
+
+  /* إظهار الأيقونة الرئيسية وتوسيطها */
+  .service-list article .service-icon {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 auto 10px auto !important;
+    background-color: transparent !important; /* إزالة أي خلفية قد تخفي الأيقونة */
+  }
+
+  .service-list article .service-icon svg {
+    width: 56px !important;
+    height: 56px !important;
+  }
+
+  /* إخفاء السهم الجانبي */
+  .service-decorative-arrow {
+    display: none !important;
+  }
+
+    /* تنسيق الرقم (01, 02) ليكون واضحاً جداً */
+  .service-list article > span {
+    position: absolute !important;
+    top: 15px !important;
+    right: 20px !important;
+    font-size: 40px !important;
+    font-weight: bold !important;
+    color: var(--brand) !important; /* لون الماركة الأساسي */
+    opacity: 1 !important; /* 👈 جعل الرقم صريحاً وواضحاً تماماً */
+    z-index: 10 !important;
+  }
+
+  /* توسيط محتوى النص */
+  .service-list article > div:not(.service-icon):not(.service-decorative-arrow) {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  /* تنسيق العنوان والوصف */
+  .service-list article h2 {
+    font-size: 26px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .service-list article p {
+    font-size: 16px !important;
+    line-height: 1.6 !important;
+    margin-bottom: 20px !important;
+    max-width: 90% !important;
+  }
+
+  /* تنسيق قائمة المزايا (علامات الصح) */
+  .service-list article ul {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    width: fit-content !important;
+  }
+
+  .service-list article ul li {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    font-size: 16px !important;
+  }
+}
+
+
+
+
+
+
 
 
