@@ -1101,7 +1101,7 @@ main, .section, .service-list {
   .hero-cred span {
     /* 👇 إجبار الجملتين على أخذ نفس العرض بالضبط 👇 */
     width: 100% !important; 
-    max-width: 210px !important; /* عرض ثابت ليكون الشكل متناسق */
+    max-width: 290px !important; /* عرض ثابت ليكون الشكل متناسق */
     box-sizing: border-box !important;
     
     /* 👇 توحيد المسافات الداخلية وحجم الخط 👇 */

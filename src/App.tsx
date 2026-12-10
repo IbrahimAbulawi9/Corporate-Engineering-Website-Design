@@ -584,207 +584,191 @@ type Project = {
   album?: Record<Lang, string>; // 👈 أضفنا هذا السطر
 };
 
+
+
+
+
 const projects: Project[] = [
   
 
-  // 👇 المشاريع السكنية باستخدام الصور الأربعة 👇
-
-
-    // 👇 فيلا د. منير الغرابية 👇
+  // 👇 المشاريع السكنية 👇
 
   // الصورة الأولى (المميزة - تظهر في الرئيسية فقط)
-  { name: { en: "Al-Gharabieh Villa", ar: "فيلا" },
+  { name: { en: "Al-Gharabieh Villa", ar: "فيلا د. منير الغرايبة" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Residential", ar: "قطاع سكني" },
-    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: villaImg1, featured: true },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: villaImg1, featured: true,
+    album: { en: "Al-Gharabieh Villa", ar: "فيلا د. منير الغرايبة" } },
 
-  // الصورة الثانية (تظهر في صفحة مشاريعنا فقط)
-  { name: { en: "Al-Gharabieh Villa - View 2", ar: "فيلا - منظر 2" },
+  // الصورة الثانية
+  { name: { en: "Al-Gharabieh Villa - View 2", ar: "فيلا د. منير الغرايبة" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Residential", ar: "قطاع سكني" },
-    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: villaImg2 },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: villaImg2,
+    album: { en: "Al-Gharabieh Villa", ar: "فيلا د. منير الغرايبة" } },
 
-  // الصورة الثالثة (تظهر في صفحة مشاريعنا فقط)
-  { name: { en: "Al-Gharabieh Villa - View 3", ar: "فيلا - منظر 3" },
+  // الصورة الثالثة
+  { name: { en: "Al-Gharabieh Villa - View 3", ar: "فيلا د. منير الغرايبة" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Residential", ar: "قطاع سكني" },
-    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: villaImg3 },
-
-     // 👆 نهاية المشاريع السكنية 👆
-
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: villaImg3,
+    album: { en: "Al-Gharabieh Villa", ar: "فيلا د. منير الغرايبة" } },
 
 
+  // 👇 مشاريع البنك الإسلامي الأردني 👇
 
-       // 👇 مشاريع البنك الإسلامي الأردني (القطاع المصرفي) 👇
-
-     // الصورة المميزة (تظهر في الصفحة الرئيسية فقط)
   { name: { en: "Jordan Islamic Bank", ar: "البنك الإسلامي الأردني" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Banking", ar: "قطاع مصرفي" },
-    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: bankImg3, featured: true },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: bankImg3, featured: true,
+    album: { en: "Jordan Islamic Bank", ar: "البنك الإسلامي الأردني" } },
 
-  // الصورة الثانية (تظهر في صفحة مشاريعنا فقط)
   { name: { en: "Jordan Islamic Bank - Night View", ar: "البنك الإسلامي الأردني" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Banking", ar: "قطاع مصرفي" },
-    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: bankImg1 },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: bankImg1,
+    album: { en: "Jordan Islamic Bank", ar: "البنك الإسلامي الأردني" } },
 
-  // الصورة الثالثة (تظهر في صفحة مشاريعنا فقط)
   { name: { en: "Jordan Islamic Bank - Office", ar: "البنك الإسلامي الأردني" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Banking", ar: "قطاع مصرفي" },
-    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: bankImg2 },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: bankImg2,
+    album: { en: "Jordan Islamic Bank", ar: "البنك الإسلامي الأردني" } },
 
 
+  // 👇 مشاريع مدرسة زينب الثانوية للبنات 👇
 
-
-
-
-      // 👇 مشاريع مدرسة زينب الثانوية للبنات (القطاع التعليمي) 👇
-
-  // الصورة المميزة (تظهر في الصفحة الرئيسية فقط)
   { name: { en: "Zainab Secondary School for Girls", ar: "مدرسة زينب الثانوية للبنات" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Educational", ar: "قطاع تعليمي" },
-    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: eduImg3, featured: true },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: eduImg3, featured: true,
+    album: { en: "Zainab Secondary School", ar: "مدرسة زينب الثانوية للبنات" } },
 
-  // باقي الصور (تظهر في صفحة مشاريعنا فقط)
   { name: { en: "Zainab Secondary School - View 1", ar: "مدرسة زينب الثانوية للبنات" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Educational", ar: "قطاع تعليمي" },
-    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: eduImg1 },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: eduImg1,
+    album: { en: "Zainab Secondary School", ar: "مدرسة زينب الثانوية للبنات" } },
 
   { name: { en: "Zainab Secondary School - View 2", ar: "مدرسة زينب الثانوية للبنات" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Educational", ar: "قطاع تعليمي" },
-    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: eduImg2 },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: eduImg2,
+    album: { en: "Zainab Secondary School", ar: "مدرسة زينب الثانوية للبنات" } },
 
   { name: { en: "Zainab Secondary School - View 4", ar: "مدرسة زينب الثانوية للبنات" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Educational", ar: "قطاع تعليمي" },
-    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: eduImg4 },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: eduImg4,
+    album: { en: "Zainab Secondary School", ar: "مدرسة زينب الثانوية للبنات" } },
 
   { name: { en: "Zainab Secondary School - View 5", ar: "مدرسة زينب الثانوية للبنات" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Educational", ar: "قطاع تعليمي" },
-    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: eduImg5 },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: eduImg5,
+    album: { en: "Zainab Secondary School", ar: "مدرسة زينب الثانوية للبنات" } },
 
 
+  // 👇 مشاريع مدرسة طارق بن زياد 👇
 
-
-
-
-      // 👇 مشاريع مدرسة طارق بن زياد (القطاع التعليمي) 👇
-
-  // الصورة المميزة (تظهر في الصفحة الرئيسية فقط)
   { name: { en: "Tariq Bin Ziyad School", ar: "مدرسة طارق بن زياد" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Educational", ar: "قطاع تعليمي" },
-    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: tariqImg2, featured: true },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: tariqImg2, featured: true,
+    album: { en: "Tariq Bin Ziyad School", ar: "مدرسة طارق بن زياد" } },
 
-  // باقي الصور (تظهر في صفحة مشاريعنا فقط)
   { name: { en: "Tariq Bin Ziyad School - Courtyard", ar: "مدرسة طارق بن زياد" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Educational", ar: "قطاع تعليمي" },
-    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: tariqImg1 },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: tariqImg1,
+    album: { en: "Tariq Bin Ziyad School", ar: "مدرسة طارق بن زياد" } },
 
   { name: { en: "Tariq Bin Ziyad School - View 2", ar: "مدرسة طارق بن زياد" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Educational", ar: "قطاع تعليمي" },
-    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: tariqImg3 },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: tariqImg3,
+    album: { en: "Tariq Bin Ziyad School", ar: "مدرسة طارق بن زياد" } },
 
   { name: { en: "Tariq Bin Ziyad School - View 3", ar: "مدرسة طارق بن زياد" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Educational", ar: "قطاع تعليمي" },
-    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: tariqImg4 },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: tariqImg4,
+    album: { en: "Tariq Bin Ziyad School", ar: "مدرسة طارق بن زياد" } },
 
   { name: { en: "Tariq Bin Ziyad School - View 4", ar: "مدرسة طارق بن زياد" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Educational", ar: "قطاع تعليمي" },
-    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: tariqImg5 },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: tariqImg5,
+    album: { en: "Tariq Bin Ziyad School", ar: "مدرسة طارق بن زياد" } },
 
 
-    
+  // 👇 مشاريع القطاع الصحي (مركز الرقيم) 👇
 
-
-      // 👇 مشاريع القطاع الصحي (مركز الرقيم) 👇
-
-  // الصورة المميزة (تظهر في الصفحة الرئيسية فقط)
+  // الصورة المميزة
   { name: { en: "Al-Raqeem Health Center - North", ar: "مركز الرقيم الصحي الشامل" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Health", ar: "قطاع صحي" },
-    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: healthImg2, featured: true },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: healthImg2, featured: true,
+    album: { en: "Al-Raqeem Health Center", ar: "مركز الرقيم الصحي الشامل" } }, // 👈 تم إضافة الألبوم
 
-  // الصورة الثانية (تظهر في صفحة مشاريعنا فقط)
-  { name: { en: "Al-Raqeem Health Center", ar: " مركز الرقيم الصحي الشامل" },
+  // الصورة الثانية
+  { name: { en: "Al-Raqeem Health Center", ar: "مركز الرقيم الصحي الشامل" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Health", ar: "قطاع صحي" },
-    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: healthImg1 },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: healthImg1,
+    album: { en: "Al-Raqeem Health Center", ar: "مركز الرقيم الصحي الشامل" } }, // 👈 تم حذف المسافة الزائدة وإضافة الألبوم
 
-  // الصورة الثالثة (تظهر في صفحة مشاريعنا فقط)
+  // الصورة الثالثة
   { name: { en: "Zisar Project", ar: "مركز الرقيم الصحي الشامل" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Health", ar: "قطاع صحي" },
-    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: healthImg3 },
-
-    
-
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: healthImg3,
+    album: { en: "Al-Raqeem Health Center", ar: "مركز الرقيم الصحي الشامل" } }, // 👈 تم إضافة الألبوم
 
 
-      // 👇 مشاريع مركز سيحان الصحي 👇
+  // 👇 مشاريع مركز سيحان الصحي 👇
 
-  // الصورة المميزة (تظهر في الصفحة الرئيسية فقط)
   { name: { en: "Sahjan Health Center", ar: "مركز سيحان الصحي" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Health", ar: "قطاع صحي" },
-    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: sahjanImg1, featured: true },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: sahjanImg1, featured: true,
+    album: { en: "Sahjan Health Center", ar: "مركز سيحان الصحي" } },
 
-  // الصورة الثانية (تظهر في صفحة مشاريعنا فقط)
   { name: { en: "Sahjan Health Center - View 2", ar: "مركز سيحان الصحي" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Health", ar: "قطاع صحي" },
-    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: sahjanImg2 },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: sahjanImg2,
+    album: { en: "Sahjan Health Center", ar: "مركز سيحان الصحي" } },
 
-  // الصورة الثالثة (تظهر في صفحة مشاريعنا فقط)
   { name: { en: "Sahjan Health Center - View 3", ar: "مركز سيحان الصحي" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Health", ar: "قطاع صحي" },
-    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: sahjanImg3 },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: sahjanImg3,
+    album: { en: "Sahjan Health Center", ar: "مركز سيحان الصحي" } },
 
 
+  // 👇 سكن قضاة معان 👇
 
-
-
-
-     // 👇 سكن قضاة معان (قطاع حكومي) 👇
-
-    // 4. الصورة الرابعة
   { name: { en: "Ma'an Judges Housing - Side View", ar: "سكن قضاة معان" },
-    place: { en: "Ma'an", ar: "معان" }, type: { en: "Government", ar: "قطاع حكومي" }, // 👈 تم التغيير هنا
-    year: "2025", status: { en: "Ongoing", ar: "قيد التنفيذ" }, image: resImg4 },
+    place: { en: "Ma'an", ar: "معان" }, type: { en: "Government", ar: "قطاع حكومي" },
+    year: "2025", status: { en: "Ongoing", ar: "قيد التنفيذ" }, image: resImg4,
+    album: { en: "Maan Judges Housing", ar: "سكن قضاة معان" } },
 
-    // 1. الصورة الأولى
   { name: { en: "Ma'an Judges Housing", ar: "سكن قضاة معان" },
-    place: { en: "Ma'an", ar: "معان" }, type: { en: "Government", ar: "قطاع حكومي" }, // 👈 تم التغيير هنا
-    year: "2025", status: { en: "Completed", ar: "مكتمل" }, image: resImg1 },
+    place: { en: "Ma'an", ar: "معان" }, type: { en: "Government", ar: "قطاع حكومي" },
+    year: "2025", status: { en: "Completed", ar: "مكتمل" }, image: resImg1,
+    album: { en: "Maan Judges Housing", ar: "سكن قضاة معان" } },
 
-    // 3. الصورة الثالثة
   { name: { en: "Ma'an Judges Housing - Right Wing", ar: "سكن قضاة معان" },
-    place: { en: "Ma'an", ar: "معان" }, type: { en: "Government", ar: "قطاع حكومي" }, // 👈 تم التغيير هنا
-    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: resImg3 },
+    place: { en: "Ma'an", ar: "معان" }, type: { en: "Government", ar: "قطاع حكومي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: resImg3,
+    album: { en: "Maan Judges Housing", ar: "سكن قضاة معان" } },
 
-  // 2. الصورة الثانية (المميزة - تظهر في الرئيسية)
   { name: { en: "Ma'an Judges Housing - Facade", ar: "سكن قضاة معان" },
-    place: { en: "Ma'an", ar: "معان" }, type: { en: "Government", ar: "قطاع حكومي" }, // 👈 تم التغيير هنا
-    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: resImg2, featured: true },
+    place: { en: "Ma'an", ar: "معان" }, type: { en: "Government", ar: "قطاع حكومي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: resImg2, featured: true,
+    album: { en: "Maan Judges Housing", ar: "سكن قضاة معان" } },
 
 
+  // 👇 مشاريع القطاع الحكومي (نون) 👇
 
-  
-  
-    // 👇 مشاريع القطاع الحكومي (نون) 👇
-
-  // الصورة المميزة (تظهر في الصفحة الرئيسية فقط)
   { name: { en: "Government Project - Main View", ar: "مشروع حكومي" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
-    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: govImg3, featured: true },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: govImg3, featured: true,
+    album: { en: "Government Project", ar: "مشروع حكومي" } },
 
-  // الصورة الثانية (تظهر في صفحة مشاريعنا فقط)
   { name: { en: "Government Project - View 1", ar: "مشروع حكومي" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
-    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: govImg1 },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: govImg1,
+    album: { en: "Government Project", ar: "مشروع حكومي" } },
 
-  // الصورة الثالثة (تظهر في صفحة مشاريعنا فقط)
   { name: { en: "Government Project - View 2", ar: "مشروع حكومي" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
-    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: govImg2 },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: govImg2,
+    album: { en: "Government Project", ar: "مشروع حكومي" } },
 
-  // الصورة الرابعة (تظهر في صفحة مشاريعنا فقط)
   { name: { en: "Government Project - View 4", ar: "مشروع حكومي" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
-    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: govImg4 },
-
-
-  
-    
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: govImg4,
+    album: { en: "Government Project", ar: "مشروع حكومي" } },
 ];
 
 
@@ -1409,7 +1393,27 @@ function ProjectsPage({ initialFilter }: { initialFilter?: string | null }) {
 
           <div className="result-count">{visible.length} {t.projectsLabel} <span>{t.sortedByLatest}</span></div>
           
-          <div className="listing-grid">{visible.map(p => <ProjectCard key={p.name.en} project={p} isListingPage={true} />)}</div>
+          {/* 👇 هنا نستخدم groupedProjects بدلاً من visible 👇 */}
+{Object.entries(groupedProjects).map(([albumName, groupProjects]) => (
+  <div key={albumName} style={{ marginBottom: '60px' }}>
+    {/* 👇 هذا هو العنوان الرئيسي الذي سيظهر مرة واحدة فوق الصور 👇 */}
+    <h2 style={{ 
+      fontSize: '26px', 
+      color: 'var(--forest)', 
+      borderBottom: '3px solid var(--brand)', 
+      paddingBottom: '10px', 
+      marginBottom: '20px',
+      display: 'inline-block',
+      fontWeight: 'bold'
+    }}>
+      {albumName}
+    </h2>
+    
+    <div className="listing-grid">
+      {groupProjects.map(p => <ProjectCard key={p.name.en} project={p} isListingPage={true} />)}
+    </div>
+  </div>
+))}
           
           {!visible.length && <div className="empty"><Icon name="search" size={32} />{t.noMatch}</div>}
           
@@ -1469,7 +1473,7 @@ function CompanyPage() {
       <section className="section">
         <div className="container">
           <SectionHead eyebrow={t.leadershipEyebrow} title={t.leadershipTitle} text={t.leadershipText} />
-          <div className="team-grid" style={{ gap: "40px" }}>
+          <div className="team-grid" style={{ gap: "60px" }}>
             {team.map(([name, role, img], i) => (
               <article key={name} style={{ textAlign: 'left', direction: 'ltr' }}>
                 
@@ -1710,7 +1714,7 @@ function Footer() {
   return (
     <footer dir="ltr" style={{ textAlign: "left", backgroundColor: "#102d25", borderTop: "4px solid rgba(255, 255, 255, .12)" }}>
       
-      <div className="container footer-top" style={{ paddingBottom: "30px", paddingTop: "20px" }}>
+      <div className="container footer-top" style={{ paddingBottom: "30px", paddingTop: "-20px" }}>
         
         <div 
           className="footer-brand" 
