@@ -1435,9 +1435,9 @@ function ProjectsPage({ initialFilter }: { initialFilter?: string | null }) {
       
       <section className="section project-listing" style={{ paddingTop: "60px" }}> {/* 👈 تقليل المسافة العلوية للقسم */}
   <div className="container">
-    <div className="search-bar" style={{ marginBottom: "40px" }}> {/* 👈 تم حذف marginTop لتقليل الفراغ */}
+             <div className="search-bar" style={{ marginBottom: "40px" }}>
             <label style={{ width: "100%" }}>
-              <Icon name="search" />
+              <Icon name="search" size={28} /> {/* 👈 تم تكبير الأيقونة هنا */}
               <input value={term} onChange={e => setTerm(e.target.value)} placeholder={t.searchProjects} />
             </label>
           </div>
@@ -1456,10 +1456,11 @@ function ProjectsPage({ initialFilter }: { initialFilter?: string | null }) {
             ))}
           </div>
 
-          <div className="result-count">
-  {lang === "ar" ? `عدد المشاريع ${Object.keys(groupedProjects).length}` : `${Object.keys(groupedProjects).length} ${t.projectsLabel}`} 
-  <span>{t.sortedByLatest}</span>
-</div>
+                <div className="result-count">
+            {lang === "ar" 
+              ? `عدد المشاريع: ${Object.keys(groupedProjects).length}` 
+              : `Number of projects: ${Object.keys(groupedProjects).length}`} 
+          </div>
           
           {/* 👇 هنا نستخدم groupedProjects بدلاً من visible 👇 */}
 {Object.entries(groupedProjects).map(([albumName, groupProjects]) => (
