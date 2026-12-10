@@ -3,6 +3,10 @@ import logoImg from "./images/logo.png";
 
 
 
+// 👇 استيراد صورة شهادة التصنيف 👇
+import certImg from "./images/شهادات/شهادة تصنيف.png";
+
+
 // 👇 استيراد صورة المدير التنفيذي 👇
 import ceoImg from "./images/الفريق التنفيذي/المدير التنفيذي.jpeg";
 
@@ -327,8 +331,8 @@ const dictionary = {
   },
   ar: {
     // Nav
-    home: "الرئيسية", about: "من نحن", services: "خدماتنا", projects: "مشاريعنا",
-     company: "الشركة", news: "الأخبار",
+            home: "الرئيسية", about: "الشركة", services: "خدماتنا", projects: "مشاريعنا",
+     company: "فريقنا", news: "الأخبار",
         contact: "تواصل معنا", quote: "تواصل معنا",
     // Topbar
     workingHours: "السبت – الخميس    ٨:٠٠ ص – ٥:٠٠ م",
@@ -594,22 +598,22 @@ const projects: Project[] = [
   // 👇 المشاريع السكنية 👇
 
   // الصورة الأولى (المميزة - تظهر في الرئيسية فقط)
-  { name: { en: "Al-Gharabieh Villa", ar: "فيلا د. منير الغرايبة" },
+  { name: { en: "Al-Gharaibeh Villa", ar: "فيلا د. منير الغرايبة" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Residential", ar: "قطاع سكني" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: villaImg1, featured: true,
-    album: { en: "Al-Gharabieh Villa", ar: "فيلا د. منير الغرايبة" } },
+    album: { en: "Al-Gharaibeh Villa", ar: "فيلا د. منير الغرايبة" } },
 
   // الصورة الثانية
-  { name: { en: "Al-Gharabieh Villa - View 2", ar: "فيلا د. منير الغرايبة" },
+  { name: { en: "Al-Gharaibeh Villa", ar: "فيلا د. منير الغرايبة" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Residential", ar: "قطاع سكني" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: villaImg2,
-    album: { en: "Al-Gharabieh Villa", ar: "فيلا د. منير الغرايبة" } },
+    album: { en: "Al-Gharaibeh Villa", ar: "فيلا د. منير الغرايبة" } },
 
   // الصورة الثالثة
-  { name: { en: "Al-Gharabieh Villa - View 3", ar: "فيلا د. منير الغرايبة" },
+  { name: { en: "Al-Gharaibeh Villa", ar: "فيلا د. منير الغرايبة" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Residential", ar: "قطاع سكني" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: villaImg3,
-    album: { en: "Al-Gharabieh Villa", ar: "فيلا د. منير الغرايبة" } },
+    album: { en: "Al-Gharaibeh Villa", ar: "فيلا د. منير الغرايبة" } },
 
 
   // 👇 مشاريع البنك الإسلامي الأردني 👇
@@ -982,7 +986,7 @@ function Navbar({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
                 onClick={() => setLangMenuOpen(!langMenuOpen)}
                 style={{
                   display: "flex", alignItems: "center", gap: "8px",
-                  border: "2px solid var(--line)", padding: "8px 16px",
+                  border: "2px solid var(--line)", padding: "8px 17px",
                   borderRadius: "6px", background: "var(--white)",
                   fontWeight: "700", color: "var(--forest)", cursor: "pointer",
                   fontSize: "13px", transition: "0.3s"
@@ -992,7 +996,7 @@ function Navbar({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
                 <Icon name="chevron" size={14} />
               </button>
               
-              {/* القائمة المنسدلة للترجمة */}
+                          {/* القائمة المنسدلة للترجمة */}
               {langMenuOpen && (
                 <div style={{
                   position: "absolute", top: "100%", left: 0, marginTop: "8px",
@@ -1000,15 +1004,42 @@ function Navbar({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
                   borderRadius: "6px", border: "1px solid var(--line)",
                   width: "100%", zIndex: 100, overflow: "hidden", minWidth: "100px"
                 }}>
-                  <button 
+                                  <button 
                     onClick={() => { setLang("ar"); setLangMenuOpen(false); }}
-                    style={{ width: "100%", padding: "10px", border: "none", background: "transparent", cursor: "pointer", textAlign: "center", fontSize: "12px", borderBottom: "1px solid #eee", fontWeight: lang === "ar" ? "bold" : "normal" }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.backgroundColor = "#e5e7eb"; // 👈 لون رمادي أوضح للخلفية
+                      e.currentTarget.style.color = "var(--brand)"; // 👈 تغيير لون النص للون الماركة
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.backgroundColor = "transparent";
+                      e.currentTarget.style.color = "inherit";
+                    }}
+                    style={{ 
+                      width: "100%", padding: "12px 10px", border: "none", background: "transparent", 
+                      cursor: "pointer", textAlign: "center", fontSize: "13px", 
+                      borderBottom: "2px solid #979797", 
+                      fontWeight: lang === "ar" ? "bold" : "normal",
+                      transition: "all 0.2s ease-in-out" // 👈 تحسين حركة التغيير لتشمل اللون
+                    }}
                   >
                     العربية
                   </button>
                   <button 
                     onClick={() => { setLang("en"); setLangMenuOpen(false); }}
-                    style={{ width: "100%", padding: "10px", border: "none", background: "transparent", cursor: "pointer", textAlign: "center", fontSize: "12px", fontWeight: lang === "en" ? "bold" : "normal" }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.backgroundColor = "#e5e7eb"; // 👈 لون رمادي أوضح للخلفية
+                      e.currentTarget.style.color = "var(--brand)"; // 👈 تغيير لون النص للون الماركة
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.backgroundColor = "transparent";
+                      e.currentTarget.style.color = "inherit";
+                    }}
+                    style={{ 
+                      width: "100%", padding: "12px 10px", border: "none", background: "transparent", 
+                      cursor: "pointer", textAlign: "center", fontSize: "13px", 
+                      fontWeight: lang === "en" ? "bold" : "normal",
+                      transition: "all 0.2s ease-in-out" // 👈 تحسين حركة التغيير لتشمل اللون
+                    }}
                   >
                     English
                   </button>
@@ -1242,10 +1273,44 @@ function PageHero({ eyebrow, title, text, image = images.skyline }: { eyebrow: s
 
 // ========== ABOUT PAGE ==========
 function AboutPage() {
-  const t = dictionary[useLang()];
+  const lang = useLang(); // 👈 أضفنا هذا السطر لمعرفة اللغة
+  const t = dictionary[lang];
   return <main>
     <PageHero eyebrow={t.aboutPageEyebrow} title={t.aboutPageTitle} text={t.aboutPageText} />
     
+       {/* 👇 قسم الشهادة (تم إنزاله للأسفل) 👇 */}
+    {/* 👇 1. زدنا الـ padding العلوي للقسم بالكامل من 60 إلى 120 👇 */}
+    <section style={{ padding: "120px 20px 80px 20px", backgroundColor: "#ffffff" }}>
+      <div className="container" style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+        
+        {/* عنوان الشهادة */}
+        <h2 style={{ 
+          fontSize: "28px", 
+          color: "var(--forest)", 
+          marginBottom: "50px", /* 👈 2. زدنا المسافة بين العنوان والصورة من 30 إلى 50 */
+          textAlign: "center",
+          fontWeight: "bold"
+        }}>
+          {lang === "ar" ? "شهادة تصنيف المقاولين" : "Contractor Classification Certificate"}
+        </h2>
+
+        {/* الصورة */}
+        <img 
+          src={certImg} 
+          alt="شهادة تصنيف المقاولين" 
+          style={{ 
+            maxWidth: "100%", 
+            width: "1000px", 
+            height: "auto", 
+            boxShadow: "0 15px 40px rgba(0,0,0,0.15)", 
+            borderRadius: "10px", 
+            border: "2px solid var(--brand)",
+            marginTop: "20px" /* 👈 3. دفعنا الصورة نفسها لأسفل قليلاً */
+          }} 
+        />
+      </div>
+    </section>
+
     {/* 1. قسم قصتنا */}
     <section className="section">
       <div className="container split">
@@ -1368,7 +1433,7 @@ function ProjectsPage({ initialFilter }: { initialFilter?: string | null }) {
   return (
     <main>
       
-      <section className="section project-listing" style={{ paddingTop: "80px" }}> {/* 👈 تقليل المسافة العلوية للقسم */}
+      <section className="section project-listing" style={{ paddingTop: "60px" }}> {/* 👈 تقليل المسافة العلوية للقسم */}
   <div className="container">
     <div className="search-bar" style={{ marginBottom: "40px" }}> {/* 👈 تم حذف marginTop لتقليل الفراغ */}
             <label style={{ width: "100%" }}>
@@ -1391,7 +1456,10 @@ function ProjectsPage({ initialFilter }: { initialFilter?: string | null }) {
             ))}
           </div>
 
-          <div className="result-count">{visible.length} {t.projectsLabel} <span>{t.sortedByLatest}</span></div>
+          <div className="result-count">
+  {lang === "ar" ? `عدد المشاريع ${Object.keys(groupedProjects).length}` : `${Object.keys(groupedProjects).length} ${t.projectsLabel}`} 
+  <span>{t.sortedByLatest}</span>
+</div>
           
           {/* 👇 هنا نستخدم groupedProjects بدلاً من visible 👇 */}
 {Object.entries(groupedProjects).map(([albumName, groupProjects]) => (
@@ -1712,9 +1780,9 @@ function Footer() {
   }, []);
 
   return (
-    <footer dir="ltr" style={{ textAlign: "left", backgroundColor: "#102d25", borderTop: "4px solid rgba(255, 255, 255, .12)" }}>
+    <footer dir="ltr" style={{ textAlign: "left", backgroundColor: "#102d25", borderTop: "4px solid rgba(255, 255, 255, .12)", paddingTop: "60px" }}>
       
-      <div className="container footer-top" style={{ paddingBottom: "30px", paddingTop: "-20px" }}>
+      <div className="container footer-top" style={{ paddingBottom: "50px", paddingTop: "40px" }}>
         
         <div 
           className="footer-brand" 

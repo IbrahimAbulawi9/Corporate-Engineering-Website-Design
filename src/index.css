@@ -1234,3 +1234,30 @@ main, .section, .service-list {
 
 
 
+
+
+
+/* =========================================
+   تأثيرات Hover لأزرار تصفية المشاريع (الفلاتر)
+   ========================================= */
+
+/* التنسيق الأساسي للأزرار */
+.filter-row button {
+  transition: all 0.3s ease-in-out; /* حركة سلسة عند التغيير */
+  padding: 8px 18px; /* مساحة داخلية للزر */
+  border-radius: 8px; /* حواف دائرية خفيفة */
+  cursor: pointer;
+  border: none;
+  background-color: transparent;
+  color: #4b5563; /* لون رمادي داكن للنص */
+  font-weight: 600;
+  font-size: 15px;
+}
+
+/* تأثير عند تمرير الماوس (Hover) وعند الضغط (Active) */
+.filter-row button:hover,
+.filter-row button.active {
+  background-color: rgba(216, 157, 103, 0.1); /* الخلفية الفاتحة التي تبقى */
+  color: var(--brand); /* لون النص البرتقالي */
+  font-weight: bold;
+}
