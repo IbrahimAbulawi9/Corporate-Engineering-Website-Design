@@ -1261,14 +1261,29 @@ main, .section, .service-list {
   font-weight: bold;
 }
 
-/* 👇 اللون الذهبي عند الضغط على الزر (Active) 👇 */
+/* =========================================
+   اللون الذهبي والخط السميك عند الضغط على الزر (Active)
+   ========================================= */
+
+/* 1. لون النص والخلفية */
 .filter-row button.active {
-  background-color: rgba(184, 134, 11, 0.1) !important; /* خلفية ذهبية شفافة */
-  color: #b26a2d  !important; /* 👈 اللون الذهبي للنص */
+  background-color: rgba(184, 134, 11, 0.1) !important; 
+  color: #866000 !important; /* اللون الذهبي للنص */
   font-weight: bold !important; 
-  border-bottom: 3px solid #b26a2d  !important; /* خط سفلي ذهبي */
+  border-bottom: none !important; /* إلغاء أي خط قديم لعدم التكرار */
 }
 
+/* 2. الخط الذهبي السميك تحت الزر */
+.filter-row button.active::after {
+  content: "" !important;
+  position: absolute !important;
+  bottom: -2px !important; /* لضبط مكانه فوق الخط الرمادي */
+  left: 0 !important;
+  right: 0 !important;
+  height: 5px !important; /* 👈 هنا تحكم في سماكة الخط (كلما زاد الرقم زادت السماكة) */
+  background-color: #b8860b !important; /* 👈 لون الخط الذهبي */
+  border-radius: 3px !important; /* لجعل أطراف الخط دائرية قليلاً */
+}
 
 
 
