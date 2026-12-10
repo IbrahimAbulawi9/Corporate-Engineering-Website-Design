@@ -1249,7 +1249,7 @@ main, .section, .service-list {
   cursor: pointer;
   border: none;
   background-color: transparent;
-  color: #4b5563; /* لون رمادي داكن للنص */
+  color: #373e48; /* لون رمادي داكن للنص */
   font-weight: 600;
   font-size: 15px;
 }
@@ -1261,3 +1261,17 @@ main, .section, .service-list {
   color: var(--brand); /* لون النص البرتقالي */
   font-weight: bold;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
