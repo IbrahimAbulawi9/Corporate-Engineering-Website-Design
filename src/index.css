@@ -503,7 +503,7 @@ footer { background: var(--forest-deep); color: white; padding-top: 80px; }.foot
 
 /* 4. تغيير لون الخط السفلي للصفحة المفتوحة */
 .nav-item > button.active:after {
-  background: #d89d67 !important;
+  background: #b26a2d  !important;
 }
 
 /* 5. تغيير لون أيقونة القائمة (الهامبرغر) في الهواتف إلى الأبيض */
@@ -672,7 +672,7 @@ main, .section, .service-list {
    تكبير وتلوين عنوان الصفحات الداخلية (Eyebrow)
    ========================================= */
 
-/* 1. تكبير الخط وتغيير لونه إلى #b26a2d */
+/* 1. تكبير الخط وتغيير لونه إلى */
 .page-hero .eyebrow,
 .page-hero .eyebrow-light {
   font-size: 26px !important;      /* تكبير الخط */
@@ -1254,12 +1254,19 @@ main, .section, .service-list {
   font-size: 15px;
 }
 
-/* تأثير عند تمرير الماوس (Hover) وعند الضغط (Active) */
-.filter-row button:hover,
-.filter-row button.active {
-  background-color: rgba(216, 157, 103, 0.1); /* الخلفية الفاتحة التي تبقى */
-  color: var(--brand); /* لون النص البرتقالي */
+/* تأثير عند تمرير الماوس (Hover) */
+.filter-row button:hover {
+  background-color: rgba(216, 157, 103, 0.1); /* خلفية فاتحة */
+  color: var(--brand); /* لون برتقالي */
   font-weight: bold;
+}
+
+/* 👇 اللون الذهبي عند الضغط على الزر (Active) 👇 */
+.filter-row button.active {
+  background-color: rgba(184, 134, 11, 0.1) !important; /* خلفية ذهبية شفافة */
+  color: #b26a2d  !important; /* 👈 اللون الذهبي للنص */
+  font-weight: bold !important; 
+  border-bottom: 3px solid #b26a2d  !important; /* خط سفلي ذهبي */
 }
 
 
@@ -1272,6 +1279,13 @@ main, .section, .service-list {
 
 
 
+/* =========================================
+   تغميق لون النص التوضيحي (Placeholder) في شريط البحث
+   ========================================= */
 
-
+.search-bar input::placeholder {
+  color: #374151 !important; /* 👈 لون رمادي غامق جداً (شبه أسود) */
+  opacity: 1 !important; /* 👈 إلغاء شفافية المتصفح الافتراضية */
+  font-weight: 500 !important; /* 👈 زيادة سماكة الخط قليلاً ليكون أوضح */
+}
 
