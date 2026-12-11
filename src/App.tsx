@@ -1,83 +1,79 @@
 import { FormEvent, ReactNode, createContext, useContext, useEffect, useState, useRef } from "react";
+
+
+
 import logoImg from "./images/logo.png";
+import commercialCertImg from "./images/Certificates/Commercial-Registration.png"; // تأكد من اسم الصورة
+import certImg from "./images/Certificates/Classification-Certificate.png"; // تأكد من اسم الصورة
+import ceoImg from "./images/Executive-Team/CEO.jpeg"; // تأكد من اسم الصورة
 
+// القطاع السكني
+import villaImg1 from "./images/Residential/Al-Gharaibeh-Villa/1.jpeg";
+import villaImg2 from "./images/Residential/Al-Gharaibeh-Villa/2.jpeg";
+import villaImg3 from "./images/Residential/Al-Gharaibeh-Villa/3.jpeg";
+import villaImg4 from "./images/Residential/Al-Gharaibeh-Villa/4.jpeg";
+import villaImg5 from "./images/Residential/Al-Gharaibeh-Villa/5.jpeg";
+import villaImg6 from "./images/Residential/Al-Gharaibeh-Villa/6.jpeg";
+import villaImg7 from "./images/Residential/Al-Gharaibeh-Villa/7.jpeg";
 
+// القطاع المصرفي
+import bankImg1 from "./images/Banking/Islamic-Bank/night.png";
+import bankImg2 from "./images/Banking/Islamic-Bank/office.png";
+import bankImg3 from "./images/Banking/Islamic-Bank/bank.png"; // غير اسم الصورة ليكون إنجليزي
 
-// 👇 استيراد صورة شهادة التصنيف 👇
-import certImg from "./images/شهادات/شهادة تصنيف.png";
+// قطاع الصرف الصحي
+import shobakImg1 from "./images/Sanitation/Shobak-Well/122.jpeg";
+import shobakImg2 from "./images/Sanitation/Shobak-Well/123.jpeg";
+import shobakImg3 from "./images/Sanitation/Shobak-Well/124.jpeg";
+import shobakImg4 from "./images/Sanitation/Shobak-Well/125.jpeg";
+import shobakImg5 from "./images/Sanitation/Shobak-Well/126.jpeg";
+import shobakImg6 from "./images/Sanitation/Shobak-Well/127.jpeg";
+import shobakImg7 from "./images/Sanitation/Shobak-Well/well.jpeg"; // غير اسم الصورة
+import shobakImg8 from "./images/Sanitation/Shobak-Well/reservoir.jpeg"; // غير اسم الصورة
 
+// القطاع الخاص
+import shobakRest1 from "./images/Private/Shobak-Restaurant/main.jpeg"; // غير اسم الصورة
+import shobakRest2 from "./images/Private/Shobak-Restaurant/1.jpeg";
+import shobakRest3 from "./images/Private/Shobak-Restaurant/2.jpeg";
+import shobakRest4 from "./images/Private/Shobak-Restaurant/3.jpeg";
+import shobakRest5 from "./images/Private/Shobak-Restaurant/4.jpeg";
+import shobakRest6 from "./images/Private/Shobak-Restaurant/5.jpeg";
 
-// 👇 استيراد صورة المدير التنفيذي 👇
-import ceoImg from "./images/الفريق التنفيذي/المدير التنفيذي.jpeg";
+// القطاع التعليمي (زينب)
+import eduImg1 from "./images/Educational/Zainab-School/44.jpeg";
+import eduImg2 from "./images/Educational/Zainab-School/45.jpeg";
+import eduImg3 from "./images/Educational/Zainab-School/46.jpeg";
+import eduImg4 from "./images/Educational/Zainab-School/47.jpeg";
+import eduImg5 from "./images/Educational/Zainab-School/48.jpeg";
 
+// القطاع التعليمي (طارق)
+import tariqImg1 from "./images/Educational/Tariq-School/courtyard.jpeg";
+import tariqImg2 from "./images/Educational/Tariq-School/school.jpeg";
+import tariqImg3 from "./images/Educational/Tariq-School/building.jpeg";
+import tariqImg4 from "./images/Educational/Tariq-School/view1.jpeg";
+import tariqImg5 from "./images/Educational/Tariq-School/view2.jpeg"; 
 
+// القطاع الصحي (الرقيم)
+import healthImg1 from "./images/Health/Raqeem-Center/center.jpeg";
+import healthImg2 from "./images/Health/Raqeem-Center/comprehensive.jpeg";
+import healthImg3 from "./images/Health/Raqeem-Center/left.jpeg";
 
-// 👇 استيراد صور القطاع السكني 👇
-import villaImg1 from "./images/قطاع سكني/فيلا  د منير الغرايبة/1.jpeg";
-import villaImg2 from "./images/قطاع سكني/فيلا  د منير الغرايبة/2.jpeg";
-import villaImg3 from "./images/قطاع سكني/فيلا  د منير الغرايبة/3.jpeg";
+// القطاع الصحي (سيحان)
+import sahjanImg1 from "./images/Health/Sahjan-Center/center.jpeg";
+import sahjanImg2 from "./images/Health/Sahjan-Center/view1.jpeg";
+import sahjanImg3 from "./images/Health/Sahjan-Center/view2.jpeg";
 
+// القطاع الحكومي (سكن معان)
+import resImg1 from "./images/Government/Maan-Housing/front.jpeg";
+import resImg2 from "./images/Government/Maan-Housing/frontbuild.jpg";
+import resImg3 from "./images/Government/Maan-Housing/rightbuild.jpg";
+import resImg4 from "./images/Government/Maan-Housing/rightbuildd.jpg";
 
-
-// 👇 استيراد صور القطاع المصرفي البنك الإسلامي الأردني 👇
-import bankImg1 from "./images/قطاع مصرفي/البنك الاسلامي/night.png";
-import bankImg2 from "./images/قطاع مصرفي/البنك الاسلامي/office.png";
-import bankImg3 from "./images/قطاع مصرفي/البنك الاسلامي/البنك الأسلامي الأردني.png";
-
-
-
-
-// 👇 القطاع التعليمي استيراد صور مدرسة زينب الثانوية للبنات 👇
-import eduImg1 from "./images/قطاع تعليمي/مدرسة زينب الثانوية للبنات/44.jpeg";
-import eduImg2 from "./images/قطاع تعليمي/مدرسة زينب الثانوية للبنات/45.jpeg";
-import eduImg3 from "./images/قطاع تعليمي/مدرسة زينب الثانوية للبنات/46.jpeg";
-import eduImg4 from "./images/قطاع تعليمي/مدرسة زينب الثانوية للبنات/47.jpeg";
-import eduImg5 from "./images/قطاع تعليمي/مدرسة زينب الثانوية للبنات/48.jpeg";
-
-
-
-// 👇 استيراد صور مدرسة طارق بن زياد 👇
-import tariqImg1 from "./images/قطاع تعليمي/مدرسة طارق بن زياد/ساحه.jpeg";
-import tariqImg2 from "./images/قطاع تعليمي/مدرسة طارق بن زياد/مدرسة طارق بن زياد.jpeg";
-import tariqImg3 from "./images/قطاع تعليمي/مدرسة طارق بن زياد/مدرسه شيب.jpeg";
-import tariqImg4 from "./images/قطاع تعليمي/مدرسة طارق بن زياد/مدرسه.jpeg";
-import tariqImg5 from "./images/قطاع تعليمي/مدرسة طارق بن زياد/مدرسه.jpeg"; 
-
-
-
-
-// 👇 استيراد صور القطاع الصحي (مركز الرقيم) 👇
-import healthImg1 from "./images/قطاع صحي/مركز الرقيم الصحي/مركز الرقيم الصحي.jpeg";
-import healthImg2 from "./images/قطاع صحي/مركز الرقيم الصحي/مركز الرقيم صحي الشامل.jpeg";
-import healthImg3 from "./images/قطاع صحي/مركز الرقيم الصحي/يسار.jpeg";
-
-
-
-// 👇 استيراد صور مركز سيحان الصحي 👇
-import sahjanImg1 from "./images/قطاع صحي/سيحان/مركز سيحان الصحي.jpeg";
-import sahjanImg2 from "./images/قطاع صحي/سيحان/2222.jpeg";
-import sahjanImg3 from "./images/قطاع صحي/سيحان/33333.jpeg";
-
-
-
-
-
-// 👇 استيراد صور القطاع الحكومي سكن قضاه معان 👇
-import resImg1 from "./images/قطاع حكومي/سكن قضاة معان/front.jpeg";
-import resImg2 from "./images/قطاع حكومي/سكن قضاة معان/frontbuild.jpg";
-import resImg3 from "./images/قطاع حكومي/سكن قضاة معان/rightbuild.jpg";
-import resImg4 from "./images/قطاع حكومي/سكن قضاة معان/rightbuildd.jpg";
-
-
-
-
-// 👇 استيراد صور القطاع الحكومي (نون) 👇
-import govImg1 from "./images/قطاع حكومي/نون/11.jpeg";
-import govImg2 from "./images/قطاع حكومي/نون/12.jpeg";
-import govImg3 from "./images/قطاع حكومي/نون/13.jpeg";
-import govImg4 from "./images/قطاع حكومي/نون/14.jpeg";
-
-
+// القطاع الحكومي (نون)
+import govImg1 from "./images/Government/Noon/11.jpeg";
+import govImg2 from "./images/Government/Noon/12.jpeg";
+import govImg3 from "./images/Government/Noon/13.jpeg";
+import govImg4 from "./images/Government/Noon/14.jpeg";
 
 
 
@@ -313,7 +309,8 @@ const dictionary = {
     madeForProgress: "Made for progress.",
     // Category labels
     catAll: "All", catResidential: "Residential Sector", catCommercial: "Banking Sector",
-    catIndustrial: "Educational Sector", catInfrastructure: "Health Sector",
+    catIndustrial: "Sanitation Sector", catInfrastructure: "Private Sector",
+    catIndustrialNew: "Industrial Sector", /* 👈 أضفنا هذا السطر */ /* 👈 التعديل هنا */
     catHospitality: "Hospitality", catHealthcare: "Healthcare",
     catEducation: "Education", catGovernment: "Government Sector",
     catCompleted: "Completed", catOngoing: "Ongoing", catUpcoming: "Upcoming",
@@ -546,8 +543,9 @@ const dictionary = {
     privacyPolicy: "سياسة الخصوصية", termsConditions: "الشروط والأحكام",
     madeForProgress: "صُنع من أجل التقدم.",
     // Category labels
-    catAll: "الكل", catResidential: "قطاع سكني", catCommercial: "قطاع مصرفي",
-    catIndustrial: "قطاع تعليمي", catInfrastructure: "قطاع صحي",
+        catAll: "الكل", catResidential: "قطاع سكني", catCommercial: "قطاع مصرفي",
+    catIndustrial: "قطاع صرف صحي", catInfrastructure: "قطاع خاص",
+    catIndustrialNew: "قطاع صناعي", /* 👈 أضفنا هذا السطر */
     catHospitality: "ضيافة", catHealthcare: "رعاية صحية",
     catEducation: "تعليم", catGovernment: "قطاع حكومي",
     catCompleted: "مكتمل", catOngoing: "قيد التنفيذ", catUpcoming: "قادم",
@@ -577,6 +575,8 @@ const serviceItems: { icon: IconName; name: Record<Lang, string>; desc: Record<L
     desc: { en: "Proactive asset care, rehabilitation, and facility lifecycle support.", ar: "رعاية استباقية للأصول وإعادة تأهيل ودعم دورة حياة المرافق." } },
 ];
 
+
+
 // ========== PROJECTS ==========
 type Project = {
   name: Record<Lang, string>;
@@ -593,31 +593,49 @@ type Project = {
 
 
 const projects: Project[] = [
-  
 
   // 👇 المشاريع السكنية 👇
-
   // الصورة الأولى (المميزة - تظهر في الرئيسية فقط)
   { name: { en: "Al-Gharaibeh Villa", ar: "فيلا د. منير الغرايبة" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Residential", ar: "قطاع سكني" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: villaImg1, featured: true,
     album: { en: "Al-Gharaibeh Villa", ar: "فيلا د. منير الغرايبة" } },
-
   // الصورة الثانية
-  { name: { en: "Al-Gharaibeh Villa", ar: "فيلا د. منير الغرايبة" },
+  { name: { en: "Al-Gharaibeh Villa - View 2", ar: "فيلا د. منير الغرايبة" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Residential", ar: "قطاع سكني" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: villaImg2,
     album: { en: "Al-Gharaibeh Villa", ar: "فيلا د. منير الغرايبة" } },
-
   // الصورة الثالثة
-  { name: { en: "Al-Gharaibeh Villa", ar: "فيلا د. منير الغرايبة" },
+  { name: { en: "Al-Gharaibeh Villa - View 3", ar: "فيلا د. منير الغرايبة" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Residential", ar: "قطاع سكني" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: villaImg3,
     album: { en: "Al-Gharaibeh Villa", ar: "فيلا د. منير الغرايبة" } },
+  // الصورة الرابعة
+  { name: { en: "Al-Gharaibeh Villa - View 4", ar: "فيلا د. منير الغرايبة" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Residential", ar: "قطاع سكني" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: villaImg4,
+    album: { en: "Al-Gharaibeh Villa", ar: "فيلا د. منير الغرايبة" } },
+  // الصورة الخامسة
+  { name: { en: "Al-Gharaibeh Villa - View 5", ar: "فيلا د. منير الغرايبة" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Residential", ar: "قطاع سكني" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: villaImg5,
+    album: { en: "Al-Gharaibeh Villa", ar: "فيلا د. منير الغرايبة" } },
+  // الصورة السادسة
+  { name: { en: "Al-Gharaibeh Villa - View 6", ar: "فيلا د. منير الغرايبة" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Residential", ar: "قطاع سكني" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: villaImg6,
+    album: { en: "Al-Gharaibeh Villa", ar: "فيلا د. منير الغرايبة" } },
+  // الصورة السابعة
+  { name: { en: "Al-Gharaibeh Villa - View 7", ar: "فيلا د. منير الغرايبة" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Residential", ar: "قطاع سكني" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: villaImg7,
+    album: { en: "Al-Gharaibeh Villa", ar: "فيلا د. منير الغرايبة" } },
+
+
+
 
 
   // 👇 مشاريع البنك الإسلامي الأردني 👇
-
   { name: { en: "Jordan Islamic Bank", ar: "البنك الإسلامي الأردني" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Banking", ar: "قطاع مصرفي" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: bankImg3, featured: true,
@@ -637,27 +655,27 @@ const projects: Project[] = [
   // 👇 مشاريع مدرسة زينب الثانوية للبنات 👇
 
   { name: { en: "Zainab Secondary School for Girls", ar: "مدرسة زينب الثانوية للبنات" },
-    place: { en: "Amman", ar: "عمان" }, type: { en: "Educational", ar: "قطاع تعليمي" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: eduImg3, featured: true,
     album: { en: "Zainab Secondary School", ar: "مدرسة زينب الثانوية للبنات" } },
 
   { name: { en: "Zainab Secondary School - View 1", ar: "مدرسة زينب الثانوية للبنات" },
-    place: { en: "Amman", ar: "عمان" }, type: { en: "Educational", ar: "قطاع تعليمي" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: eduImg1,
     album: { en: "Zainab Secondary School", ar: "مدرسة زينب الثانوية للبنات" } },
 
   { name: { en: "Zainab Secondary School - View 2", ar: "مدرسة زينب الثانوية للبنات" },
-    place: { en: "Amman", ar: "عمان" }, type: { en: "Educational", ar: "قطاع تعليمي" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: eduImg2,
     album: { en: "Zainab Secondary School", ar: "مدرسة زينب الثانوية للبنات" } },
 
   { name: { en: "Zainab Secondary School - View 4", ar: "مدرسة زينب الثانوية للبنات" },
-    place: { en: "Amman", ar: "عمان" }, type: { en: "Educational", ar: "قطاع تعليمي" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: eduImg4,
     album: { en: "Zainab Secondary School", ar: "مدرسة زينب الثانوية للبنات" } },
 
   { name: { en: "Zainab Secondary School - View 5", ar: "مدرسة زينب الثانوية للبنات" },
-    place: { en: "Amman", ar: "عمان" }, type: { en: "Educational", ar: "قطاع تعليمي" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: eduImg5,
     album: { en: "Zainab Secondary School", ar: "مدرسة زينب الثانوية للبنات" } },
 
@@ -665,48 +683,48 @@ const projects: Project[] = [
   // 👇 مشاريع مدرسة طارق بن زياد 👇
 
   { name: { en: "Tariq Bin Ziyad School", ar: "مدرسة طارق بن زياد" },
-    place: { en: "Amman", ar: "عمان" }, type: { en: "Educational", ar: "قطاع تعليمي" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: tariqImg2, featured: true,
     album: { en: "Tariq Bin Ziyad School", ar: "مدرسة طارق بن زياد" } },
 
   { name: { en: "Tariq Bin Ziyad School - Courtyard", ar: "مدرسة طارق بن زياد" },
-    place: { en: "Amman", ar: "عمان" }, type: { en: "Educational", ar: "قطاع تعليمي" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: tariqImg1,
     album: { en: "Tariq Bin Ziyad School", ar: "مدرسة طارق بن زياد" } },
 
   { name: { en: "Tariq Bin Ziyad School - View 2", ar: "مدرسة طارق بن زياد" },
-    place: { en: "Amman", ar: "عمان" }, type: { en: "Educational", ar: "قطاع تعليمي" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: tariqImg3,
     album: { en: "Tariq Bin Ziyad School", ar: "مدرسة طارق بن زياد" } },
 
   { name: { en: "Tariq Bin Ziyad School - View 3", ar: "مدرسة طارق بن زياد" },
-    place: { en: "Amman", ar: "عمان" }, type: { en: "Educational", ar: "قطاع تعليمي" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: tariqImg4,
     album: { en: "Tariq Bin Ziyad School", ar: "مدرسة طارق بن زياد" } },
 
   { name: { en: "Tariq Bin Ziyad School - View 4", ar: "مدرسة طارق بن زياد" },
-    place: { en: "Amman", ar: "عمان" }, type: { en: "Educational", ar: "قطاع تعليمي" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: tariqImg5,
     album: { en: "Tariq Bin Ziyad School", ar: "مدرسة طارق بن زياد" } },
 
 
-  // 👇 مشاريع القطاع الصحي (مركز الرقيم) 👇
+  // 👇 مشاريع (مركز الرقيم) 👇
 
   // الصورة المميزة
   { name: { en: "Al-Raqeem Health Center - North", ar: "مركز الرقيم الصحي الشامل" },
-    place: { en: "Amman", ar: "عمان" }, type: { en: "Health", ar: "قطاع صحي" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: healthImg2, featured: true,
     album: { en: "Al-Raqeem Health Center", ar: "مركز الرقيم الصحي الشامل" } }, // 👈 تم إضافة الألبوم
 
   // الصورة الثانية
   { name: { en: "Al-Raqeem Health Center", ar: "مركز الرقيم الصحي الشامل" },
-    place: { en: "Amman", ar: "عمان" }, type: { en: "Health", ar: "قطاع صحي" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: healthImg1,
     album: { en: "Al-Raqeem Health Center", ar: "مركز الرقيم الصحي الشامل" } }, // 👈 تم حذف المسافة الزائدة وإضافة الألبوم
 
   // الصورة الثالثة
   { name: { en: "Zisar Project", ar: "مركز الرقيم الصحي الشامل" },
-    place: { en: "Amman", ar: "عمان" }, type: { en: "Health", ar: "قطاع صحي" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: healthImg3,
     album: { en: "Al-Raqeem Health Center", ar: "مركز الرقيم الصحي الشامل" } }, // 👈 تم إضافة الألبوم
 
@@ -714,17 +732,17 @@ const projects: Project[] = [
   // 👇 مشاريع مركز سيحان الصحي 👇
 
   { name: { en: "Sahjan Health Center", ar: "مركز سيحان الصحي" },
-    place: { en: "Amman", ar: "عمان" }, type: { en: "Health", ar: "قطاع صحي" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: sahjanImg1, featured: true,
     album: { en: "Sahjan Health Center", ar: "مركز سيحان الصحي" } },
 
   { name: { en: "Sahjan Health Center - View 2", ar: "مركز سيحان الصحي" },
-    place: { en: "Amman", ar: "عمان" }, type: { en: "Health", ar: "قطاع صحي" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: sahjanImg2,
     album: { en: "Sahjan Health Center", ar: "مركز سيحان الصحي" } },
 
   { name: { en: "Sahjan Health Center - View 3", ar: "مركز سيحان الصحي" },
-    place: { en: "Amman", ar: "عمان" }, type: { en: "Health", ar: "قطاع صحي" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: sahjanImg3,
     album: { en: "Sahjan Health Center", ar: "مركز سيحان الصحي" } },
 
@@ -754,28 +772,109 @@ const projects: Project[] = [
 
   // 👇 مشاريع القطاع الحكومي (نون) 👇
 
-  { name: { en: "Government Project - Main View", ar: "مشروع حكومي" },
-    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
+  { name: { en: "Government Project - Main View", ar: "مصنع نون" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Industrial", ar: "قطاع صناعي" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: govImg3, featured: true,
-    album: { en: "Government Project", ar: "مشروع حكومي" } },
+    album: { en: "Government Project", ar: "مصنع نون" } },
 
-  { name: { en: "Government Project - View 1", ar: "مشروع حكومي" },
-    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
+  { name: { en: "Government Project - View 1", ar: "مصنع نون" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Industrial", ar: "قطاع صناعي" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: govImg1,
-    album: { en: "Government Project", ar: "مشروع حكومي" } },
+    album: { en: "Government Project", ar: "مصنع نون" } },
 
-  { name: { en: "Government Project - View 2", ar: "مشروع حكومي" },
-    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
+  { name: { en: "Government Project - View 2", ar: "مصنع نون" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Industrial", ar: "قطاع صناعي" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: govImg2,
-    album: { en: "Government Project", ar: "مشروع حكومي" } },
+    album: { en: "Government Project", ar: "مصنع نون" } },
 
-  { name: { en: "Government Project - View 4", ar: "مشروع حكومي" },
-    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
+  { name: { en: "Government Project - View 4", ar: "مصنع نون" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Industrial", ar: "قطاع صناعي" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: govImg4,
-    album: { en: "Government Project", ar: "مشروع حكومي" } },
-];
+      album: { en: "Government Project", ar: "مصنع نون" } }, // 👈 لاحظ هنا حطينا فاصلة (,) بدل القوس (];)
 
 
+
+
+
+
+  // 👇 مشاريع قطاع صرف صحي (بئر وخزان الشوبك) 👇
+  { name: { en: "Shobak Well and Reservoir", ar: "بئر وخزان الشوبك" },
+    place: { en: "Ma'an", ar: "معان" }, type: { en: "Educational", ar: "قطاع صرف صحي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: shobakImg7, featured: true,
+    album: { en: "Shobak Well and Reservoir", ar: "بئر وخزان الشوبك" } },
+
+  { name: { en: "Shobak Well and Reservoir - View 1", ar: "بئر وخزان الشوبك" },
+    place: { en: "Ma'an", ar: "معان" }, type: { en: "Educational", ar: "قطاع صرف صحي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: shobakImg8,
+    album: { en: "Shobak Well and Reservoir", ar: "بئر وخزان الشوبك" } },
+
+  { name: { en: "Shobak Well and Reservoir - View 2", ar: "بئر وخزان الشوبك" },
+    place: { en: "Ma'an", ar: "معان" }, type: { en: "Educational", ar: "قطاع صرف صحي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: shobakImg1,
+    album: { en: "Shobak Well and Reservoir", ar: "بئر وخزان الشوبك" } },
+
+  { name: { en: "Shobak Well and Reservoir - View 3", ar: "بئر وخزان الشوبك" },
+    place: { en: "Ma'an", ar: "معان" }, type: { en: "Educational", ar: "قطاع صرف صحي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: shobakImg2,
+    album: { en: "Shobak Well and Reservoir", ar: "بئر وخزان الشوبك" } },
+
+  { name: { en: "Shobak Well and Reservoir - View 4", ar: "بئر وخزان الشوبك" },
+    place: { en: "Ma'an", ar: "معان" }, type: { en: "Educational", ar: "قطاع صرف صحي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: shobakImg3,
+    album: { en: "Shobak Well and Reservoir", ar: "بئر وخزان الشوبك" } },
+
+  { name: { en: "Shobak Well and Reservoir - View 5", ar: "بئر وخزان الشوبك" },
+    place: { en: "Ma'an", ar: "معان" }, type: { en: "Educational", ar: "قطاع صرف صحي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: shobakImg4,
+    album: { en: "Shobak Well and Reservoir", ar: "بئر وخزان الشوبك" } },
+
+  { name: { en: "Shobak Well and Reservoir - View 6", ar: "بئر وخزان الشوبك" },
+    place: { en: "Ma'an", ar: "معان" }, type: { en: "Educational", ar: "قطاع صرف صحي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: shobakImg5,
+    album: { en: "Shobak Well and Reservoir", ar: "بئر وخزان الشوبك" } },
+
+  { name: { en: "Shobak Well and Reservoir - View 7", ar: "بئر وخزان الشوبك" },
+    place: { en: "Ma'an", ar: "معان" }, type: { en: "Educational", ar: "قطاع صرف صحي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: shobakImg6,
+    album: { en: "Shobak Well and Reservoir", ar: "بئر وخزان الشوبك" } },
+
+
+
+
+
+
+  // 👇 مشاريع قطاع خاص (مطعم الشوبك السياحي) 👇
+
+  { name: { en: "Shobak Tourist Restaurant", ar: "مطعم الشوبك السياحي" },
+    place: { en: "Ma'an", ar: "معان" }, type: { en: "Health", ar: "قطاع خاص" }, 
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: shobakRest1, featured: true,
+    album: { en: "Shobak Tourist Restaurant", ar: "مطعم الشوبك السياحي" } },
+
+  { name: { en: "Shobak Tourist Restaurant - View 1", ar: "مطعم الشوبك السياحي" },
+    place: { en: "Ma'an", ar: "معان" }, type: { en: "Health", ar: "قطاع خاص" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: shobakRest2,
+    album: { en: "Shobak Tourist Restaurant", ar: "مطعم الشوبك السياحي" } },
+
+  { name: { en: "Shobak Tourist Restaurant - View 2", ar: "مطعم الشوبك السياحي" },
+    place: { en: "Ma'an", ar: "معان" }, type: { en: "Health", ar: "قطاع خاص" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: shobakRest3,
+    album: { en: "Shobak Tourist Restaurant", ar: "مطعم الشوبك السياحي" } },
+
+  { name: { en: "Shobak Tourist Restaurant - View 3", ar: "مطعم الشوبك السياحي" },
+    place: { en: "Ma'an", ar: "معان" }, type: { en: "Health", ar: "قطاع خاص" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: shobakRest4,
+    album: { en: "Shobak Tourist Restaurant", ar: "مطعم الشوبك السياحي" } },
+
+  { name: { en: "Shobak Tourist Restaurant - View 4", ar: "مطعم الشوبك السياحي" },
+    place: { en: "Ma'an", ar: "معان" }, type: { en: "Health", ar: "قطاع خاص" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: shobakRest5,
+    album: { en: "Shobak Tourist Restaurant", ar: "مطعم الشوبك السياحي" } },
+
+  { name: { en: "Shobak Tourist Restaurant - View 5", ar: "مطعم الشوبك السياحي" },
+    place: { en: "Ma'an", ar: "معان" }, type: { en: "Health", ar: "قطاع خاص" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: shobakRest6,
+    album: { en: "Shobak Tourist Restaurant", ar: "مطعم الشوبك السياحي" } } // 👈 لاحظ: لا توجد فاصلة هنا
+]; // 👈 القوس الوحيد الذي يغلق المصفوفة
 
 
 
@@ -1132,8 +1231,8 @@ function Home() {
   const t = dictionary[lang];
     const [filter, setFilter] = useState(0);
   // 👇 تم حذف t.catAll و "All" من المصفوفات 👇
-   const filters = [t.catResidential, t.catCommercial, t.catIndustrial, t.catInfrastructure, t.catGovernment];
-  const filterValues = ["Residential", "Banking", "Educational", "Health", "Government"];
+  const filters = [t.catResidential, t.catCommercial, t.catIndustrial, t.catGovernment, t.catInfrastructure, t.catIndustrialNew];
+  const filterValues = ["Residential", "Banking", "Educational", "Government", "Health", "Industrial"];
   // 👇 تم تعديل منطق العرض ليعتمد على الفلتر المختار مباشرة 👇
   const shown = projects.filter((p) => p.type.en === filterValues[filter] && p.featured === true);
   
@@ -1300,7 +1399,7 @@ function AboutPage() {
           alt="شهادة تصنيف المقاولين" 
           style={{ 
             maxWidth: "100%", 
-            width: "1000px", 
+            width: "1100px", 
             height: "auto", 
             boxShadow: "0 15px 40px rgba(0,0,0,0.15)", 
             borderRadius: "10px", 
@@ -1320,8 +1419,18 @@ function AboutPage() {
           <p>{t.storyP}</p>
           <Button variant="secondary" onClick={() => go("company")} style={{ marginTop: "40px" }}>{t.meetTeam}</Button>
         </div>
-        <div className="about-visual">
-          <img src={images.team} alt={t.storyTitle} />
+                <div className="about-visual" style={{ position: "relative", display: "flex", justifyContent: "center", alignItems: "center",  padding: "15px" }}>
+          <img 
+            src={commercialCertImg} 
+            alt={t.storyTitle} 
+            style={{ 
+              width: "100%", 
+              height: "auto", 
+              maxHeight: "580px", 
+              objectFit: "contain", /* 👈 هذا السطر يمنع قص الشهادة ويظهرها كاملة */
+              boxShadow: "" 
+            }} 
+          />
         </div>
       </div>
     </section>
@@ -1401,8 +1510,9 @@ function ProjectsPage({ initialFilter }: { initialFilter?: string | null }) {
   const t = dictionary[lang];
   const [term, setTerm] = useState("");
   
-  const filters = [t.catResidential, t.catCommercial, t.catIndustrial, t.catInfrastructure, t.catGovernment];
-  const filterValues = ["Residential", "Banking", "Educational", "Health", "Government"];
+  const filters = [t.catResidential, t.catCommercial, t.catIndustrial, t.catGovernment, t.catInfrastructure, t.catIndustrialNew];
+  const filterValues = ["Residential", "Banking", "Educational", "Government", "Health", "Industrial"];
+  
 
   // تعيين الفلتر الافتراضي بناءً على الرابط أو "سكني"
   const [type, setType] = useState(
