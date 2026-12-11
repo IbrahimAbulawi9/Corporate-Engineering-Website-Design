@@ -86,6 +86,9 @@ import eduImg2 from "./images/قطاع حكومي/مدرسة زينب الثان
 import eduImg3 from "./images/قطاع حكومي/مدرسة زينب الثانوية للبنات/3.jpeg";
 import eduImg4 from "./images/قطاع حكومي/مدرسة زينب الثانوية للبنات/4.jpeg";
 import eduImg5 from "./images/قطاع حكومي/مدرسة زينب الثانوية للبنات/5.jpeg";
+import eduImg6 from "./images/قطاع حكومي/مدرسة زينب الثانوية للبنات/6.jpeg";
+import eduImg7 from "./images/قطاع حكومي/مدرسة زينب الثانوية للبنات/7.jpeg";
+import eduImg8 from "./images/قطاع حكومي/مدرسة زينب الثانوية للبنات/8.jpeg";
 
 
 
@@ -95,7 +98,9 @@ import tariqImg2 from "./images/قطاع حكومي/مدرسة طارق بن ز�
 import tariqImg3 from "./images/قطاع حكومي/مدرسة طارق بن زياد/3.jpeg";
 import tariqImg4 from "./images/قطاع حكومي/مدرسة طارق بن زياد/4.jpeg";
 import tariqImg5 from "./images/قطاع حكومي/مدرسة طارق بن زياد/5.jpeg"; 
-
+import tariqImg6 from "./images/قطاع حكومي/مدرسة طارق بن زياد/6.jpeg";
+import tariqImg7 from "./images/قطاع حكومي/مدرسة طارق بن زياد/7.jpeg";
+import tariqImg8 from "./images/قطاع حكومي/مدرسة طارق بن زياد/8.jpeg";
 
 
 
@@ -103,6 +108,15 @@ import tariqImg5 from "./images/قطاع حكومي/مدرسة طارق بن ز�
 import healthImg1 from "./images/قطاع حكومي/مركز الرقيم الصحي/1.jpeg";
 import healthImg2 from "./images/قطاع حكومي/مركز الرقيم الصحي/2.jpeg";
 import healthImg3 from "./images/قطاع حكومي/مركز الرقيم الصحي/3.jpeg";
+import healthImg4 from "./images/قطاع حكومي/مركز الرقيم الصحي/4.jpeg";
+import healthImg5 from "./images/قطاع حكومي/مركز الرقيم الصحي/5.jpeg";
+import healthImg6 from "./images/قطاع حكومي/مركز الرقيم الصحي/6.jpeg";
+import healthImg7 from "./images/قطاع حكومي/مركز الرقيم الصحي/7.jpeg";
+
+
+
+
+
 
 
 
@@ -778,25 +792,52 @@ const projects: Project[] = [
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: eduImg3, featured: true, // 👈 التعديل هنا
     album: { en: "Zainab Secondary School", ar: "مدرسة زينب الثانوية للبنات" } },
 
-  { name: { en: "Zainab Secondary School - View 1", ar: "مدرسة زينب الثانوية للبنات" },
+  { name: { en: "Zainab Secondary School", ar: "مدرسة زينب الثانوية للبنات" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: eduImg1,
     album: { en: "Zainab Secondary School", ar: "مدرسة زينب الثانوية للبنات" } },
 
-  { name: { en: "Zainab Secondary School - View 2", ar: "مدرسة زينب الثانوية للبنات" },
+  { name: { en: "Zainab Secondary School", ar: "مدرسة زينب الثانوية للبنات" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: eduImg2,
     album: { en: "Zainab Secondary School", ar: "مدرسة زينب الثانوية للبنات" } },
 
-  { name: { en: "Zainab Secondary School - View 4", ar: "مدرسة زينب الثانوية للبنات" },
+  { name: { en: "Zainab Secondary School", ar: "مدرسة زينب الثانوية للبنات" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: eduImg4,
     album: { en: "Zainab Secondary School", ar: "مدرسة زينب الثانوية للبنات" } },
 
-  { name: { en: "Zainab Secondary School - View 5", ar: "مدرسة زينب الثانوية للبنات" },
+  { name: { en: "Zainab Secondary School", ar: "مدرسة زينب الثانوية للبنات" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: eduImg5,
     album: { en: "Zainab Secondary School", ar: "مدرسة زينب الثانوية للبنات" } },
+
+    { name: { en: "Zainab Secondary School", ar: "مدرسة زينب الثانوية للبنات" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: eduImg6,
+    album: { en: "Zainab Secondary School", ar: "مدرسة زينب الثانوية للبنات" } },
+
+    { name: { en: "Zainab Secondary School", ar: "مدرسة زينب الثانوية للبنات" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: eduImg7,
+    album: { en: "Zainab Secondary School", ar: "مدرسة زينب الثانوية للبنات" } },
+    
+    { name: { en: "Zainab Secondary School", ar: "مدرسة زينب الثانوية للبنات" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: eduImg8,
+    album: { en: "Zainab Secondary School", ar: "مدرسة زينب الثانوية للبنات" } },
+
+    { name: { en: "Zainab Secondary School", ar: "مدرسة زينب الثانوية للبنات" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: eduImg9,
+    album: { en: "Zainab Secondary School", ar: "مدرسة زينب الثانوية للبنات" } },
+
+
+
+
+
+  
+
 
 
   // 👇 مشاريع مدرسة طارق بن زياد 👇
@@ -826,6 +867,26 @@ const projects: Project[] = [
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: tariqImg5,
     album: { en: "Tariq Bin Ziyad School", ar: "مدرسة طارق بن زياد" } },
 
+  { name: { en: "Tariq Bin Ziyad School - View 4", ar: "مدرسة طارق بن زياد" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: tariqImg6,
+    album: { en: "Tariq Bin Ziyad School", ar: "مدرسة طارق بن زياد" } },
+
+  { name: { en: "Tariq Bin Ziyad School - View 4", ar: "مدرسة طارق بن زياد" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: tariqImg7,
+    album: { en: "Tariq Bin Ziyad School", ar: "مدرسة طارق بن زياد" } },
+
+  { name: { en: "Tariq Bin Ziyad School - View 4", ar: "مدرسة طارق بن زياد" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: tariqImg8,
+    album: { en: "Tariq Bin Ziyad School", ar: "مدرسة طارق بن زياد" } },
+
+
+
+
+
+
 
   // 👇 مشاريع (مركز الرقيم) 👇
 
@@ -835,21 +896,48 @@ const projects: Project[] = [
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: healthImg2, featured: true,
     album: { en: "Al-Raqeem Health Center", ar: "مركز الرقيم الصحي الشامل" } }, // 👈 تم إضافة الألبوم
 
-  // الصورة الثانية
+
   { name: { en: "Al-Raqeem Health Center", ar: "مركز الرقيم الصحي الشامل" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: healthImg1,
     album: { en: "Al-Raqeem Health Center", ar: "مركز الرقيم الصحي الشامل" } }, // 👈 تم حذف المسافة الزائدة وإضافة الألبوم
 
-  // الصورة الثالثة
+  
   { name: { en: "Zisar Project", ar: "مركز الرقيم الصحي الشامل" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: healthImg3,
     album: { en: "Al-Raqeem Health Center", ar: "مركز الرقيم الصحي الشامل" } }, // 👈 تم إضافة الألبوم
 
 
-  // 👇 مشاريع مركز سيحان الصحي 👇
+  { name: { en: "Zisar Project", ar: "مركز الرقيم الصحي الشامل" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: healthImg4,
+    album: { en: "Al-Raqeem Health Center", ar: "مركز الرقيم الصحي الشامل" } }, // 👈 تم إضافة الألبوم
+  
 
+  { name: { en: "Zisar Project", ar: "مركز الرقيم الصحي الشامل" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: healthImg5,
+    album: { en: "Al-Raqeem Health Center", ar: "مركز الرقيم الصحي الشامل" } }, // 👈 تم إضافة الألبوم  
+
+
+  { name: { en: "Zisar Project", ar: "مركز الرقيم الصحي الشامل" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: healthImg6,
+    album: { en: "Al-Raqeem Health Center", ar: "مركز الرقيم الصحي الشامل" } }, // 👈 تم إضافة الألبوم
+
+
+  { name: { en: "Zisar Project", ar: "مركز الرقيم الصحي الشامل" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: healthImg7,
+    album: { en: "Al-Raqeem Health Center", ar: "مركز الرقيم الصحي الشامل" } }, // 👈 تم إضافة الألبوم
+
+
+
+
+
+
+    // 👇 مركز سيحان الصحي 👇
 
 
   { name: { en: "Sahjan Health Center", ar: "مركز سيحان الصحي" },
