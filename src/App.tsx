@@ -1,79 +1,151 @@
 import { FormEvent, ReactNode, createContext, useContext, useEffect, useState, useRef } from "react";
-
-
-
 import logoImg from "./images/logo.png";
-import commercialCertImg from "./images/Certificates/Commercial-Registration.png"; // تأكد من اسم الصورة
-import certImg from "./images/Certificates/Classification-Certificate.png"; // تأكد من اسم الصورة
-import ceoImg from "./images/Executive-Team/CEO.jpeg"; // تأكد من اسم الصورة
 
-// القطاع السكني
-import villaImg1 from "./images/Residential/Al-Gharaibeh-Villa/1.jpeg";
-import villaImg2 from "./images/Residential/Al-Gharaibeh-Villa/2.jpeg";
-import villaImg3 from "./images/Residential/Al-Gharaibeh-Villa/3.jpeg";
-import villaImg4 from "./images/Residential/Al-Gharaibeh-Villa/4.jpeg";
-import villaImg5 from "./images/Residential/Al-Gharaibeh-Villa/5.jpeg";
-import villaImg6 from "./images/Residential/Al-Gharaibeh-Villa/6.jpeg";
-import villaImg7 from "./images/Residential/Al-Gharaibeh-Villa/7.jpeg";
 
-// القطاع المصرفي
-import bankImg1 from "./images/Banking/Islamic-Bank/night.png";
-import bankImg2 from "./images/Banking/Islamic-Bank/office.png";
-import bankImg3 from "./images/Banking/Islamic-Bank/bank.png"; // غير اسم الصورة ليكون إنجليزي
 
-// قطاع الصرف الصحي
-import shobakImg1 from "./images/Sanitation/Shobak-Well/122.jpeg";
-import shobakImg2 from "./images/Sanitation/Shobak-Well/123.jpeg";
-import shobakImg3 from "./images/Sanitation/Shobak-Well/124.jpeg";
-import shobakImg4 from "./images/Sanitation/Shobak-Well/125.jpeg";
-import shobakImg5 from "./images/Sanitation/Shobak-Well/126.jpeg";
-import shobakImg6 from "./images/Sanitation/Shobak-Well/127.jpeg";
-import shobakImg7 from "./images/Sanitation/Shobak-Well/well.jpeg"; // غير اسم الصورة
-import shobakImg8 from "./images/Sanitation/Shobak-Well/reservoir.jpeg"; // غير اسم الصورة
+import commercialCertImg from "./images/شهادات/شهادة تسجيل اسم تجاري.png";
 
-// القطاع الخاص
-import shobakRest1 from "./images/Private/Shobak-Restaurant/main.jpeg"; // غير اسم الصورة
-import shobakRest2 from "./images/Private/Shobak-Restaurant/1.jpeg";
-import shobakRest3 from "./images/Private/Shobak-Restaurant/2.jpeg";
-import shobakRest4 from "./images/Private/Shobak-Restaurant/3.jpeg";
-import shobakRest5 from "./images/Private/Shobak-Restaurant/4.jpeg";
-import shobakRest6 from "./images/Private/Shobak-Restaurant/5.jpeg";
 
-// القطاع التعليمي (زينب)
-import eduImg1 from "./images/Educational/Zainab-School/44.jpeg";
-import eduImg2 from "./images/Educational/Zainab-School/45.jpeg";
-import eduImg3 from "./images/Educational/Zainab-School/46.jpeg";
-import eduImg4 from "./images/Educational/Zainab-School/47.jpeg";
-import eduImg5 from "./images/Educational/Zainab-School/48.jpeg";
+// 👇 استيراد صورة شهادة التصنيف 👇
+import certImg from "./images/شهادات/شهادة تصنيف.png";
 
-// القطاع التعليمي (طارق)
-import tariqImg1 from "./images/Educational/Tariq-School/courtyard.jpeg";
-import tariqImg2 from "./images/Educational/Tariq-School/school.jpeg";
-import tariqImg3 from "./images/Educational/Tariq-School/building.jpeg";
-import tariqImg4 from "./images/Educational/Tariq-School/view1.jpeg";
-import tariqImg5 from "./images/Educational/Tariq-School/view2.jpeg"; 
 
-// القطاع الصحي (الرقيم)
-import healthImg1 from "./images/Health/Raqeem-Center/center.jpeg";
-import healthImg2 from "./images/Health/Raqeem-Center/comprehensive.jpeg";
-import healthImg3 from "./images/Health/Raqeem-Center/left.jpeg";
+// 👇 استيراد صورة المدير التنفيذي 👇
+import ceoImg from "./images/الفريق التنفيذي/المدير التنفيذي.jpeg";
 
-// القطاع الصحي (سيحان)
-import sahjanImg1 from "./images/Health/Sahjan-Center/center.jpeg";
-import sahjanImg2 from "./images/Health/Sahjan-Center/view1.jpeg";
-import sahjanImg3 from "./images/Health/Sahjan-Center/view2.jpeg";
 
-// القطاع الحكومي (سكن معان)
-import resImg1 from "./images/Government/Maan-Housing/front.jpeg";
-import resImg2 from "./images/Government/Maan-Housing/frontbuild.jpg";
-import resImg3 from "./images/Government/Maan-Housing/rightbuild.jpg";
-import resImg4 from "./images/Government/Maan-Housing/rightbuildd.jpg";
 
-// القطاع الحكومي (نون)
-import govImg1 from "./images/Government/Noon/11.jpeg";
-import govImg2 from "./images/Government/Noon/12.jpeg";
-import govImg3 from "./images/Government/Noon/13.jpeg";
-import govImg4 from "./images/Government/Noon/14.jpeg";
+// 👇 استيراد صور القطاع السكني 👇
+import villaImg1 from "./images/قطاع سكني/Al-Gharaibeh-Villa/1.jpeg";
+import villaImg2 from "./images/قطاع سكني/Al-Gharaibeh-Villa/2.jpeg";
+import villaImg3 from "./images/قطاع سكني/Al-Gharaibeh-Villa/3.jpeg";
+import villaImg4 from "./images/قطاع سكني/Al-Gharaibeh-Villa/4.jpeg";
+import villaImg5 from "./images/قطاع سكني/Al-Gharaibeh-Villa/5.jpeg";
+import villaImg6 from "./images/قطاع سكني/Al-Gharaibeh-Villa/6.jpeg";
+import villaImg7 from "./images/قطاع سكني/Al-Gharaibeh-Villa/7.jpeg";
+
+
+
+
+
+
+// 👇 استيراد صور البنك العربي الإسلامي (سحاب) 👇
+import arabBankImg1 from "./images/قطاع مصرفي/البنك العربي الاسلامي سحاب/1.jpeg";
+import arabBankImg2 from "./images/قطاع مصرفي/البنك العربي الاسلامي سحاب/2.jpeg";
+import arabBankImg3 from "./images/قطاع مصرفي/البنك العربي الاسلامي سحاب/3.jpeg";
+import arabBankImg4 from "./images/قطاع مصرفي/البنك العربي الاسلامي سحاب/4.jpeg"; // 👈 الصورة المميزة
+import arabBankImg5 from "./images/قطاع مصرفي/البنك العربي الاسلامي سحاب/5.jpeg";
+import arabBankImg6 from "./images/قطاع مصرفي/البنك العربي الاسلامي سحاب/6.jpeg";
+import arabBankImg7 from "./images/قطاع مصرفي/البنك العربي الاسلامي سحاب/7.jpeg";
+
+
+
+
+
+
+
+
+// 👇 استيراد صور القطاع المصرفي البنك الإسلامي الأردني 👇
+import bankImg1 from "./images/قطاع مصرفي/البنك الاسلامي/1.png";
+import bankImg2 from "./images/قطاع مصرفي/البنك الاسلامي/2.png";
+import bankImg3 from "./images/قطاع مصرفي/البنك الاسلامي/3.png";
+
+
+
+
+// 👇 استيراد صور قطاع صرف صحي (بئر الشوبك) 👇
+import shobakImg1 from "./images/قطاع صرف صحي/بئر الشوبك/1.jpeg";
+import shobakImg2 from "./images/قطاع صرف صحي/بئر الشوبك/2.jpeg";
+import shobakImg3 from "./images/قطاع صرف صحي/بئر الشوبك/3.jpeg";
+import shobakImg4 from "./images/قطاع صرف صحي/بئر الشوبك/4.jpeg";
+import shobakImg5 from "./images/قطاع صرف صحي/بئر الشوبك/5.jpeg";
+import shobakImg6 from "./images/قطاع صرف صحي/بئر الشوبك/6.jpeg";
+import shobakImg7 from "./images/قطاع صرف صحي/بئر الشوبك/7.jpeg";
+import shobakImg8 from "./images/قطاع صرف صحي/بئر الشوبك/8.jpeg";
+
+
+
+
+
+// 👇 استيراد صور قطاع خاص (مطعم الشوبك السياحي) 👇
+import shobakRest1 from "./images/قطاع خاص/مطعم الشوبك السياحي/1.jpeg";
+import shobakRest2 from "./images/قطاع خاص/مطعم الشوبك السياحي/2.jpeg";
+import shobakRest3 from "./images/قطاع خاص/مطعم الشوبك السياحي/3.jpeg";
+import shobakRest4 from "./images/قطاع خاص/مطعم الشوبك السياحي/4.jpeg";
+import shobakRest5 from "./images/قطاع خاص/مطعم الشوبك السياحي/5.jpeg";
+import shobakRest6 from "./images/قطاع خاص/مطعم الشوبك السياحي/6.jpeg";
+
+
+
+
+
+
+// 👇 القطاع التعليمي استيراد صور مدرسة زينب الثانوية للبنات 👇
+import eduImg1 from "./images/قطاع حكومي/مدرسة زينب الثانوية للبنات/1.jpeg";
+import eduImg2 from "./images/قطاع حكومي/مدرسة زينب الثانوية للبنات/2.jpeg";
+import eduImg3 from "./images/قطاع حكومي/مدرسة زينب الثانوية للبنات/3.jpeg";
+import eduImg4 from "./images/قطاع حكومي/مدرسة زينب الثانوية للبنات/4.jpeg";
+import eduImg5 from "./images/قطاع حكومي/مدرسة زينب الثانوية للبنات/5.jpeg";
+
+
+
+// 👇 استيراد صور مدرسة طارق بن زياد 👇
+import tariqImg1 from "./images/قطاع حكومي/مدرسة طارق بن زياد/1.jpeg";
+import tariqImg2 from "./images/قطاع حكومي/مدرسة طارق بن زياد/2.jpeg";
+import tariqImg3 from "./images/قطاع حكومي/مدرسة طارق بن زياد/3.jpeg";
+import tariqImg4 from "./images/قطاع حكومي/مدرسة طارق بن زياد/4.jpeg";
+import tariqImg5 from "./images/قطاع حكومي/مدرسة طارق بن زياد/5.jpeg"; 
+
+
+
+
+// 👇 استيراد صور القطاع الصحي (مركز الرقيم) 👇
+import healthImg1 from "./images/قطاع حكومي/مركز الرقيم الصحي/1.jpeg";
+import healthImg2 from "./images/قطاع حكومي/مركز الرقيم الصحي/2.jpeg";
+import healthImg3 from "./images/قطاع حكومي/مركز الرقيم الصحي/3.jpeg";
+
+
+
+// 👇 استيراد صور مركز سيحان الصناعي
+import sahjanImg1 from "./images/قطاع حكومي/سيحان/1.jpeg";
+import sahjanImg2 from "./images/قطاع حكومي/سيحان/2.jpeg";
+import sahjanImg3 from "./images/قطاع حكومي/سيحان/3.jpeg";
+
+
+
+
+
+// 👇 استيراد صور القطاع الحكومي سكن قضاه معان 👇
+import resImg1 from "./images/قطاع حكومي/سكن قضاة معان/1.jpeg";
+import resImg2 from "./images/قطاع حكومي/سكن قضاة معان/2.jpg";
+import resImg3 from "./images/قطاع حكومي/سكن قضاة معان/3.jpg";
+import resImg4 from "./images/قطاع حكومي/سكن قضاة معان/4.jpg";
+
+
+
+
+// 👇 استيراد صور القطاع الحكومي (نون) 👇
+import govImg1 from "./images/قطاع صناعي/نون/1.jpeg";
+import govImg2 from "./images/قطاع صناعي/نون/2.jpeg";
+import govImg3 from "./images/قطاع صناعي/نون/3.jpeg";
+import govImg4 from "./images/قطاع صناعي/نون/4.jpeg";
+import govImg5 from "./images/قطاع صناعي/نون/5.jpeg";
+import govImg6 from "./images/قطاع صناعي/نون/6.jpeg";
+import govImg7 from "./images/قطاع صناعي/نون/7.jpeg";
+import govImg8 from "./images/قطاع صناعي/نون/8.jpeg";
+import govImg9 from "./images/قطاع صناعي/نون/9.jpeg";
+import govImg10 from "./images/قطاع صناعي/نون/10.jpeg";
+import govImg11 from "./images/قطاع صناعي/نون/11.jpeg";
+import govImg12 from "./images/قطاع صناعي/نون/12.jpeg";
+import govImg13 from "./images/قطاع صناعي/نون/13.jpeg";
+import govImg14 from "./images/قطاع صناعي/نون/14.jpeg";
+import govImg15 from "./images/قطاع صناعي/نون/15.jpeg";
+import govImg16 from "./images/قطاع صناعي/نون/16.jpeg";
+import govImg17 from "./images/قطاع صناعي/نون/17.jpeg";
+
+
+
+
 
 
 
@@ -652,11 +724,58 @@ const projects: Project[] = [
     album: { en: "Jordan Islamic Bank", ar: "البنك الإسلامي الأردني" } },
 
 
+
+
+  // 👇 مشاريع البنك العربي الإسلامي (سحاب) 👇
+  { name: { en: "Arab Islamic Bank - Sahab - Main", ar: "البنك العربي الإسلامي - سحاب" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Banking", ar: "قطاع مصرفي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: arabBankImg4, featured: true, // 👈 هنا جعلناها مميزة
+    album: { en: "Arab Islamic Bank Sahab", ar: "البنك العربي الإسلامي - سحاب" } },
+
+  { name: { en: "Arab Islamic Bank - Sahab - View 1", ar: "البنك العربي الإسلامي - سحاب" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Banking", ar: "قطاع مصرفي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: arabBankImg1,
+    album: { en: "Arab Islamic Bank Sahab", ar: "البنك العربي الإسلامي - سحاب" } },
+
+  { name: { en: "Arab Islamic Bank - Sahab - View 2", ar: "البنك العربي الإسلامي - سحاب" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Banking", ar: "قطاع مصرفي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: arabBankImg2,
+    album: { en: "Arab Islamic Bank Sahab", ar: "البنك العربي الإسلامي - سحاب" } },
+
+  { name: { en: "Arab Islamic Bank - Sahab - View 3", ar: "البنك العربي الإسلامي - سحاب" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Banking", ar: "قطاع مصرفي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: arabBankImg3,
+    album: { en: "Arab Islamic Bank Sahab", ar: "البنك العربي الإسلامي - سحاب" } },
+
+  { name: { en: "Arab Islamic Bank - Sahab - View 5", ar: "البنك العربي الإسلامي - سحاب" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Banking", ar: "قطاع مصرفي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: arabBankImg5,
+    album: { en: "Arab Islamic Bank Sahab", ar: "البنك العربي الإسلامي - سحاب" } },
+
+  { name: { en: "Arab Islamic Bank - Sahab - View 6", ar: "البنك العربي الإسلامي - سحاب" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Banking", ar: "قطاع مصرفي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: arabBankImg6,
+    album: { en: "Arab Islamic Bank Sahab", ar: "البنك العربي الإسلامي - سحاب" } },
+
+  { name: { en: "Arab Islamic Bank - Sahab - View 7", ar: "البنك العربي الإسلامي - سحاب" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Banking", ar: "قطاع مصرفي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: arabBankImg7,
+    album: { en: "Arab Islamic Bank Sahab", ar: "البنك العربي الإسلامي - سحاب" } },
+
+
+
+
+
+
+
+
+
+
   // 👇 مشاريع مدرسة زينب الثانوية للبنات 👇
 
   { name: { en: "Zainab Secondary School for Girls", ar: "مدرسة زينب الثانوية للبنات" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
-    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: eduImg3, featured: true,
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: eduImg3, featured: true, // 👈 التعديل هنا
     album: { en: "Zainab Secondary School", ar: "مدرسة زينب الثانوية للبنات" } },
 
   { name: { en: "Zainab Secondary School - View 1", ar: "مدرسة زينب الثانوية للبنات" },
@@ -731,19 +850,22 @@ const projects: Project[] = [
 
   // 👇 مشاريع مركز سيحان الصحي 👇
 
+
+
   { name: { en: "Sahjan Health Center", ar: "مركز سيحان الصحي" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
-    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: sahjanImg1, featured: true,
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: sahjanImg3, featured: true, // 👈 تم التعديل هنا
     album: { en: "Sahjan Health Center", ar: "مركز سيحان الصحي" } },
 
-  { name: { en: "Sahjan Health Center - View 2", ar: "مركز سيحان الصحي" },
+
+  { name: { en: "Sahjan Health Center", ar: "مركز سيحان الصحي" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: sahjanImg2,
     album: { en: "Sahjan Health Center", ar: "مركز سيحان الصحي" } },
 
-  { name: { en: "Sahjan Health Center - View 3", ar: "مركز سيحان الصحي" },
+  { name: { en: "Sahjan Health Center", ar: "مركز سيحان الصحي" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
-    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: sahjanImg3,
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: sahjanImg1,
     album: { en: "Sahjan Health Center", ar: "مركز سيحان الصحي" } },
 
 
@@ -770,28 +892,96 @@ const projects: Project[] = [
     album: { en: "Maan Judges Housing", ar: "سكن قضاة معان" } },
 
 
-  // 👇 مشاريع القطاع الحكومي (نون) 👇
 
-  { name: { en: "Government Project - Main View", ar: "مصنع نون" },
+
+
+
+  // 👇 مشاريع القطاع الحكومي (نون) 👇
+  { name: { en: "Noon Factory - Main View", ar: "مصنع نون" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Industrial", ar: "قطاع صناعي" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: govImg3, featured: true,
-    album: { en: "Government Project", ar: "مصنع نون" } },
+    album: { en: "Noon Factory", ar: "مصنع نون" } },
 
-  { name: { en: "Government Project - View 1", ar: "مصنع نون" },
+  { name: { en: "Noon Factory - View 1", ar: "مصنع نون" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Industrial", ar: "قطاع صناعي" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: govImg1,
-    album: { en: "Government Project", ar: "مصنع نون" } },
+    album: { en: "Noon Factory", ar: "مصنع نون" } },
 
-  { name: { en: "Government Project - View 2", ar: "مصنع نون" },
+  { name: { en: "Noon Factory - View 2", ar: "مصنع نون" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Industrial", ar: "قطاع صناعي" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: govImg2,
-    album: { en: "Government Project", ar: "مصنع نون" } },
+    album: { en: "Noon Factory", ar: "مصنع نون" } },
 
-  { name: { en: "Government Project - View 4", ar: "مصنع نون" },
+  { name: { en: "Noon Factory - View 4", ar: "مصنع نون" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Industrial", ar: "قطاع صناعي" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: govImg4,
-      album: { en: "Government Project", ar: "مصنع نون" } }, // 👈 لاحظ هنا حطينا فاصلة (,) بدل القوس (];)
+    album: { en: "Noon Factory", ar: "مصنع نون" } },
 
+  { name: { en: "Noon Factory - View 5", ar: "مصنع نون" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Industrial", ar: "قطاع صناعي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: govImg5,
+    album: { en: "Noon Factory", ar: "مصنع نون" } },
+
+  { name: { en: "Noon Factory - View 6", ar: "مصنع نون" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Industrial", ar: "قطاع صناعي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: govImg6,
+    album: { en: "Noon Factory", ar: "مصنع نون" } },
+
+  { name: { en: "Noon Factory - View 7", ar: "مصنع نون" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Industrial", ar: "قطاع صناعي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: govImg7,
+    album: { en: "Noon Factory", ar: "مصنع نون" } },
+
+  { name: { en: "Noon Factory - View 8", ar: "مصنع نون" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Industrial", ar: "قطاع صناعي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: govImg8,
+    album: { en: "Noon Factory", ar: "مصنع نون" } },
+
+  { name: { en: "Noon Factory - View 9", ar: "مصنع نون" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Industrial", ar: "قطاع صناعي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: govImg9,
+    album: { en: "Noon Factory", ar: "مصنع نون" } },
+
+  { name: { en: "Noon Factory - View 10", ar: "مصنع نون" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Industrial", ar: "قطاع صناعي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: govImg10,
+    album: { en: "Noon Factory", ar: "مصنع نون" } },
+
+  { name: { en: "Noon Factory - View 11", ar: "مصنع نون" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Industrial", ar: "قطاع صناعي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: govImg11,
+    album: { en: "Noon Factory", ar: "مصنع نون" } },
+
+  { name: { en: "Noon Factory - View 12", ar: "مصنع نون" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Industrial", ar: "قطاع صناعي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: govImg12,
+    album: { en: "Noon Factory", ar: "مصنع نون" } },
+
+  { name: { en: "Noon Factory - View 13", ar: "مصنع نون" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Industrial", ar: "قطاع صناعي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: govImg13,
+    album: { en: "Noon Factory", ar: "مصنع نون" } },
+
+  { name: { en: "Noon Factory - View 14", ar: "مصنع نون" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Industrial", ar: "قطاع صناعي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: govImg14,
+    album: { en: "Noon Factory", ar: "مصنع نون" } },
+
+  { name: { en: "Noon Factory - View 15", ar: "مصنع نون" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Industrial", ar: "قطاع صناعي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: govImg15,
+    album: { en: "Noon Factory", ar: "مصنع نون" } },
+
+  { name: { en: "Noon Factory - View 16", ar: "مصنع نون" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Industrial", ar: "قطاع صناعي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: govImg16,
+    album: { en: "Noon Factory", ar: "مصنع نون" } },
+
+  { name: { en: "Noon Factory - View 17", ar: "مصنع نون" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Industrial", ar: "قطاع صناعي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: govImg17,
+    album: { en: "Noon Factory", ar: "مصنع نون" } },
+      
 
 
 
@@ -918,7 +1108,7 @@ function Logo({ light = false, clickable = true }: { light?: boolean; clickable?
       src={logoImg} 
       alt="شركة الرفايعة للهندسة والمقاولات"
       style={{ 
-        height: "45px", 
+        height: "400px", 
         width: "auto", 
         objectFit: "contain", 
         display: "block" 
@@ -1353,7 +1543,7 @@ function FinalCta() {
             <Button 
              variant="primary" 
              onClick={scrollToBottom}
-             style={{ minWidth: "280px", padding: "16px 100px", fontSize: "16px" }}
+             style={{ minWidth: "310px", padding: "16px 100px", fontSize: "16px" }}
              >
                {t.contactUs}
             </Button>

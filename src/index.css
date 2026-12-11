@@ -264,6 +264,8 @@ footer { background: var(--forest-deep); color: white; padding-top: 80px; }.foot
 .nav-inner .logo {
   flex-shrink: 0;
   margin-inline-end: auto; /* يدفع باقي العناصر لليمين */
+  margin-left: 10px; /* 👈 أضف هذا السطر (يمكنك تغيير الرقم 30 حسب رغبتك) */
+
 }
 
 .logo img {
@@ -570,18 +572,16 @@ footer { background: var(--forest-deep); color: white; padding-top: 80px; }.foot
    تكبير شعار الفوتر فقط
    ========================================= */
 .footer-logo-wrapper img {
-  height: 120px !important; /* 👈 كبرنا الحجم هنا (يمكنك تغيير 120px لرقم آخر) */
+  height: 140px !important; /* 👈 كبرنا الحجم هنا (يمكنك تغيير 120px لرقم آخر) */
   width: auto !important;
+  margin-top: -40px !important;
 }
 
 /* تصغير حجم شعار الفوتر قليلاً على شاشات الهواتف */
 @media (max-width: 768px) {
   .footer-logo-wrapper img {
-    height: 75px !important; /* 👈 الحجم على الهواتف */
+    height: 80px !important; /* 👈 الحجم على الهواتف */
   }
-
-
-
 
 
   
@@ -1303,4 +1303,51 @@ main, .section, .service-list {
   opacity: 1 !important; /* 👈 إلغاء شفافية المتصفح الافتراضية */
   font-weight: 500 !important; /* 👈 زيادة سماكة الخط قليلاً ليكون أوضح */
 }
+
+
+
+
+
+
+
+
+
+/* =========================================
+   ترتيب أزرار التصفية (3 فوق و 3 تحت) للهواتف
+   ========================================= */
+@media (max-width: 768px) {
+  .filter-row {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important; /* 👈 إجبار الأزرار على الظهور في 3 أعمدة متساوية */
+    gap: 12px !important; /* المسافة بين الأزرار */
+    justify-items: center !important;
+    align-items: center !important;
+    padding-bottom: 20px !important;
+    border-bottom: 4px solid var(--line) !important; /* إبقاء الخط السفلي */
+  }
+
+  .filter-row button {
+    width: 100% !important; /* لجعل الزر يملأ المساحة المخصصة له */
+    padding: 10px 5px !important; /* تقليل الحواف الداخلية ليتناسب مع حجم الشاشة */
+    font-size: 13px !important; /* تصغير الخط قليلاً لكي لا ينزل لسطرين */
+    text-align: center !important;
+    justify-content: center !important;
+    white-space: nowrap !important; /* منع النص من النزول لسطر جديد */
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  
+  /* إصلاح الخط الذهبي السفلي للزر النشط */
+  .filter-row button.active:after {
+    left: 10% !important;
+    right: 10% !important;
+    bottom: -2px !important; /* لضبط مكانه */
+  }
+}
+
+
+
+
+
+
 
