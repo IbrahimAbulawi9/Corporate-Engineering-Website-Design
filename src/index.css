@@ -572,7 +572,7 @@ footer { background: var(--forest-deep); color: white; padding-top: 80px; }.foot
    تكبير شعار الفوتر فقط
    ========================================= */
 .footer-logo-wrapper img {
-  height: 140px !important; /* 👈 كبرنا الحجم هنا (يمكنك تغيير 120px لرقم آخر) */
+  height: 120px !important; /* 👈 كبرنا الحجم هنا (يمكنك تغيير 120px لرقم آخر) */
   width: auto !important;
   margin-top: -40px !important;
 }
@@ -580,7 +580,7 @@ footer { background: var(--forest-deep); color: white; padding-top: 80px; }.foot
 /* تصغير حجم شعار الفوتر قليلاً على شاشات الهواتف */
 @media (max-width: 768px) {
   .footer-logo-wrapper img {
-    height: 80px !important; /* 👈 الحجم على الهواتف */
+    height: 75px !important; /* 👈 الحجم على الهواتف */
   }
 
 
@@ -1350,4 +1350,56 @@ main, .section, .service-list {
 
 
 
+/* =========================================
+   التعديلات النهائية (النافبار + الأزرار + اللوقو)
+   ========================================= */
+@media (max-width: 768px) {
+  
+  /* 1. إصلاح النافبار ليكون مرتباً ومتساوياً */
+  .nav-inner {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 0 15px !important; 
+  }
 
+  .nav-inner .logo {
+    margin-inline-end: auto !important; 
+  }
+
+  .nav-actions {
+    gap: 10px !important; 
+    margin-left: auto !important;
+  }
+
+  /* إخفاء زر "تواصل معنا" من النافبار في الهواتف (لأنه موجود بالقائمة) */
+  .nav-actions > .btn {
+    display: none !important;
+  }
+
+  /* تصغير لوقو النافبار فقط (وليس الفوتر) */
+  .nav-inner .logo img {
+    height: 45px !important; 
+  }
+
+  /* 2. إصلاح أزرار القطاعات (3 فوق و 3 تحت) وظهور النص كاملاً */
+  .filter-row {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important; /* 3 أعمدة */
+    gap: 30px !important; 
+    padding: 0 5px 20px 5px !important;
+  }
+
+  .filter-row button {
+    width: 100% !important;
+    padding: 11px 2px !important;
+    font-size: 10px !important; 
+    white-space: normal !important; /* السماح للنص بالنزول لسطرين */
+    overflow: visible !important;
+    text-align: center !important;
+    line-height: 1.4 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+}
