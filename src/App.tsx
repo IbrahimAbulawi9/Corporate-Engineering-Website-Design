@@ -124,6 +124,7 @@ import healthImg7 from "./images/قطاع حكومي/مركز الرقيم ال�
 import sahjanImg1 from "./images/قطاع حكومي/سيحان/1.jpeg";
 import sahjanImg2 from "./images/قطاع حكومي/سيحان/2.jpeg";
 import sahjanImg3 from "./images/قطاع حكومي/سيحان/3.jpeg";
+import sahjanImg4 from "./images/قطاع حكومي/سيحان/4.jpeg";
 
 
 
@@ -671,7 +672,8 @@ type Project = {
   year: string;
   status: Record<Lang, string>;
   image: string;
-  album?: Record<Lang, string>; // 👈 أضفنا هذا السطر
+  album?: Record<Lang, string>; 
+ featured?: boolean; 
 };
 
 
@@ -829,7 +831,7 @@ const projects: Project[] = [
 
     { name: { en: "Zainab Secondary School", ar: "مدرسة زينب الثانوية للبنات" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
-    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: eduImg9,
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: eduImg1,
     album: { en: "Zainab Secondary School", ar: "مدرسة زينب الثانوية للبنات" } },
 
 
@@ -945,7 +947,6 @@ const projects: Project[] = [
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: sahjanImg3, featured: true, // 👈 تم التعديل هنا
     album: { en: "Sahjan Health Center", ar: "مركز سيحان الصحي" } },
 
-
   { name: { en: "Sahjan Health Center", ar: "مركز سيحان الصحي" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: sahjanImg2,
@@ -954,6 +955,12 @@ const projects: Project[] = [
   { name: { en: "Sahjan Health Center", ar: "مركز سيحان الصحي" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: sahjanImg1,
+    album: { en: "Sahjan Health Center", ar: "مركز سيحان الصحي" } },
+
+
+    { name: { en: "Sahjan Health Center", ar: "مركز سيحان الصحي" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: sahjanImg4,
     album: { en: "Sahjan Health Center", ar: "مركز سيحان الصحي" } },
 
 
