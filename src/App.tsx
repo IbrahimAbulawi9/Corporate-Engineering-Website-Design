@@ -11,14 +11,14 @@ import certImg from "./images/شهادات/شهادة تصنيف.png";
 
 
 // 👇 استيراد صورة المدير التنفيذي 👇
-import ceoImg from "./images/الفريق التنفيذي/المدير التنفيذي.jpeg";
+import maherImg from "./images/الفريق التنفيذي/المدير التنفيذي.jpeg";
 
 // 👇 استيراد صورة مدير المشروع (خالد) 👇
-import khalidImg from "./images/الفريق التنفيذي/مدير مشروع.jpeg";
+import anasImg from "./images/الفريق التنفيذي/مدير مشروع.jpeg";
 
-import omarImg from "./images/الفريق التنفيذي/محاسب الشركة.jpeg";
+import moatazImg from "./images/الفريق التنفيذي/محاسب الشركة.jpeg";
 
-import projectManager2Img from "./images/الفريق التنفيذي/مدير مشروع2.jpeg";
+import anas2Img from "./images/الفريق التنفيذي/مدير مشروع2.jpeg";
 
 
 
@@ -334,7 +334,7 @@ const dictionary = {
     companyPageText: "Meet the team and commitments behind every Al-Rafaiah project.",
     leadershipEyebrow: "Team", leadershipTitle: "Led by experience. United by purpose.",
     leadershipText: "Our leadership team brings deep local knowledge and multidisciplinary project expertise.",
-    teamRoles: ["Chief Executive Officer", "Executive Engineer", "Company Accountant", "Assistant Manager"],
+    teamRoles: ["Company General Manager", "Company Accountant", "Project Manager Engineer", "Project Manager Engineer"],
     execLeadership: "Executive Team",
    
     // News page
@@ -568,7 +568,7 @@ const dictionary = {
     companyPageText: "تعرّف على الفريق والالتزامات وراء كل مشروع من مشاريع الرفايعة.",
     leadershipEyebrow: "الفريق", leadershipTitle: "قيادة بالخبرة. ووحدة بالهدف.",
     leadershipText: "يجمع فريق قيادتنا بين المعرفة المحلية العميقة والخبرة متعددة التخصصات في المشاريع.",
-    teamRoles: ["المدير التنفيذي الشركة","المهندس التنفيذي","محاسب الشركة","مساعد المدير"],
+    teamRoles: ["المدير العام الشركة","محاسب الشركة","مهندس مدير مشروع","مهندس مدير مشروع"],
     execLeadership: "الفريق التنفيذي",
     
     // News page
@@ -1931,12 +1931,13 @@ function CompanyPage() {
   const t = dictionary[lang];
   
   // تعريف الأشخاص مع أدوارهم وصورهم (الصورة اختيارية)
-  const maher: [string, string, string] = ["Maher Al-Rafaiah", t.teamRoles[0], ceoImg]; // 👈 ربطنا صورة المدير هنا
-  const sarah: [string, string, string?] = ["Ahmad Mousa", t.teamRoles[3], projectManager2Img];
-  const khalid: [string, string, string?] = ["Khalid Al-Mansour", t.teamRoles[1], khalidImg]; // 👈 تمت إضافة الصورة
-  const omar: [string, string, string?] = ["Omar Al-Harbi", t.teamRoles[2], omarImg];
+  // تعريف الأشخاص مع أدوارهم وصورهم
+  const maher: [string, string, string] = ["Maher Al-Rafaiah", t.teamRoles[0], maherImg];
+  const anasRafaiah: [string, string, string?] = ["Anas Al-Rafaiah", t.teamRoles[2], anasImg];
+  const anasRawashdeh: [string, string, string?] = ["Anas Al-Rawashdeh", t.teamRoles[3], anas2Img];
+  const moataz: [string, string, string?] = ["Moataz Abu Sanobar", t.teamRoles[1], moatazImg];
 
-  const team: [string, string, string?][] = [maher, sarah, khalid, omar];
+  const team: [string, string, string?][] = [maher, anasRafaiah, anasRawashdeh, moataz];
 
   return (
     <main>

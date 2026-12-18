@@ -1403,3 +1403,116 @@ main, .section, .service-list {
     justify-content: center !important;
   }
 }
+
+
+
+
+
+
+
+
+
+/* ================================================
+   MOBILE NAVBAR FIXES (only ≤ 992px)
+   Desktop is NOT affected
+   ================================================ */
+
+@media (max-width: 992px) {
+  /* إخفاء زر "تواصل معنا" من الهيدر (موجود أصلاً داخل قائمة الموبايل) */
+  .nav-actions .btn,
+  .nav-actions > .btn {
+    display: none !important;
+  }
+
+  /* تقليل المسافة الكبيرة بين الأزرار (كانت 35px inline) */
+  .nav-actions {
+    gap: 12px !important;
+  }
+
+  /* تصغير اللوجو ليتناسب مع الموبايل */
+  .logo img {
+    height: 50px !important;
+    width: auto !important;
+    max-width: 50px !important;
+  }
+
+  /* عرض القائمة الجانبية  */
+  .mobile-menu {
+    padding: 18px 16px !important;
+  }
+
+  /* ارتفاع النافبار */
+  .nav-inner {
+    min-height: 65px;
+    padding: 0 15px !important;
+  }
+
+  /* زر المنيو (الهامبرغر) */
+  .menu-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 7px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .logo img {
+    height: 200px !important;
+    max-width: 250px !important;
+  }
+
+  .nav-inner {
+    min-height: 58px;
+    padding: 0 12px !important;
+  }
+
+  .nav-actions {
+    gap: 10px !important;
+  }
+
+  /* تصغير زر اللغة (العربية) */
+  .nav-actions > div > button:first-child {
+    padding: 6px 10px !important;
+    font-size: 12px !important;
+  }
+
+  /* تصغير أيقونة المنيو */
+  .menu-btn svg {
+    width: 35px !important;
+    height: 35px !important;
+  }
+
+  /* الشريط العلوي (topbar) - تصغير الحشوات */
+  .topbar-inner {
+    padding: 6px 12px !important;
+    gap: 6px 10px !important;
+    font-size: 12px !important;
+  }
+}
+
+@media (max-width: 400px) {
+  .logo img {
+    height: 100px !important;
+    max-width: 200px !important;
+  }
+
+  .nav-inner {
+    min-height: 54px;
+    padding: 0 8px !important;
+  }
+
+  .nav-actions {
+    gap: 6px !important;
+  }
+
+  .nav-actions > div > button:first-child {
+    padding: 7px 7px !important;
+    font-size: 10px !important;
+  }
+
+  .menu-btn svg {
+    width: 35px !important;
+    height: 35px !important;
+  }
+}
