@@ -288,7 +288,7 @@ footer { background: var(--forest-deep); color: white; padding-top: 80px; }.foot
     gap: 15px; /* تقليل المسافة بين الشعار والأزرار */
   }
   .logo img {
-    height: 60px !important; /* 👈 تم تكبير الشعار هنا (كان 48) */
+    height: 100px !important; /* 👈 تم تكبير الشعار هنا (كان 48) */
   }
   .nav-actions {
     gap: 10px !important; /* تقليل المسافة بين زر الترجمة وزر القائمة */
@@ -1379,7 +1379,7 @@ main, .section, .service-list {
 
   /* تصغير لوقو النافبار فقط (وليس الفوتر) */
   .nav-inner .logo img {
-    height: 45px !important; 
+    height: 50px !important; 
   }
 
   /* 2. إصلاح أزرار القطاعات (3 فوق و 3 تحت) وظهور النص كاملاً */
