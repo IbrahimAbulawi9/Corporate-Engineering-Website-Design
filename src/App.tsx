@@ -13,6 +13,13 @@ import certImg from "./images/شهادات/شهادة تصنيف.png";
 // 👇 استيراد صورة المدير التنفيذي 👇
 import ceoImg from "./images/الفريق التنفيذي/المدير التنفيذي.jpeg";
 
+// 👇 استيراد صورة مدير المشروع (خالد) 👇
+import khalidImg from "./images/الفريق التنفيذي/مدير مشروع.jpeg";
+
+import omarImg from "./images/الفريق التنفيذي/محاسب الشركة.jpeg";
+
+import projectManager2Img from "./images/الفريق التنفيذي/مدير مشروع2.jpeg";
+
 
 
 // 👇 استيراد صور القطاع السكني 👇
@@ -1925,9 +1932,9 @@ function CompanyPage() {
   
   // تعريف الأشخاص مع أدوارهم وصورهم (الصورة اختيارية)
   const maher: [string, string, string] = ["Maher Al-Rafaiah", t.teamRoles[0], ceoImg]; // 👈 ربطنا صورة المدير هنا
-  const sarah: [string, string, string?] = ["Ahmad Mousa", t.teamRoles[3]];
-  const khalid: [string, string, string?] = ["Khalid Al-Mansour", t.teamRoles[1]];
-  const omar: [string, string, string?] = ["Omar Al-Harbi", t.teamRoles[2]];
+  const sarah: [string, string, string?] = ["Ahmad Mousa", t.teamRoles[3], projectManager2Img];
+  const khalid: [string, string, string?] = ["Khalid Al-Mansour", t.teamRoles[1], khalidImg]; // 👈 تمت إضافة الصورة
+  const omar: [string, string, string?] = ["Omar Al-Harbi", t.teamRoles[2], omarImg];
 
   const team: [string, string, string?][] = [maher, sarah, khalid, omar];
 
