@@ -398,7 +398,7 @@ const dictionary = {
     footerProjectsLinks: ["All Projects","Ongoing Projects","Completed Projects"],
     footerResourcesLinks: ["Company Profile","News & Insights","FAQ","Downloads"],
     footerContact: "Contact", footerAddress: "The Hashemite Kingdom of Jordan, Amman - Umm Al-Summaq Street, Building No. 10",
-    copyright: "© 2025 Al-Rafaiah Engineering & Contracting Co.",
+    copyright: "© 2027 Al-Rafaiah Engineering & Contracting Co.",
     privacyPolicy: "Privacy Policy", termsConditions: "Terms & Conditions",
     madeForProgress: "Made for progress.",
     // Category labels
@@ -633,7 +633,7 @@ const dictionary = {
     footerProjectsLinks: ["جميع المشاريع","مشاريع قيد التنفيذ","المشاريع المكتملة"],
     footerResourcesLinks: ["الملف التعريفي","الأخبار والرؤى","الأسئلة الشائعة","التحميلات"],
     footerContact: "تواصل معنا", footerAddress: "المملكة الاردنية الهاشمية \n  عمان - شارع ام السماق عمارة رقم 10",
-    copyright: "© 2026 شركة الرفايعة للهندسة والمقاولات",
+    copyright: "© 2027 شركة الرفايعة للهندسة والمقاولات",
     privacyPolicy: "سياسة الخصوصية", termsConditions: "الشروط والأحكام",
     madeForProgress: "صُنع من أجل التقدم.",
     // Category labels
@@ -1475,7 +1475,7 @@ function Stats() {
   const stats = [
     ["26+", t.statYears],
     ["180+", t.statCompleted],
-    ["05", t.statSectors], 
+    ["06", t.statSectors], 
     ["320+", t.statEngineers]
   ];
   return <section className="stats"><div className="container stats-grid">{stats.map(([n, l]) => <div className="stat" key={l}><strong>{n}</strong><span>{l}</span></div>)}</div></section>;

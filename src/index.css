@@ -1413,52 +1413,46 @@ main, .section, .service-list {
 
 
 /* ================================================
-   MOBILE NAVBAR FIXES (only ≤ 992px)
-   Desktop is NOT affected
+   فصل لوقو الهيدر عن لوقو الفوتر على الهواتف
    ================================================ */
 
 @media (max-width: 992px) {
-  /* إخفاء زر "تواصل معنا" من الهيدر (موجود أصلاً داخل قائمة الموبايل) */
+  /* إخفاء زر تواصل معنا من الهيدر */
   .nav-actions .btn,
   .nav-actions > .btn {
     display: none !important;
   }
 
-  /* تقليل المسافة الكبيرة بين الأزرار (كانت 35px inline) */
   .nav-actions {
     gap: 12px !important;
   }
 
-  /* تصغير اللوجو ليتناسب مع الموبايل */
-  .logo img {
-    height: 50px !important;
+  /* 👇 لوقو الهيدر فقط (داخل النافبار) 👇 */
+  .navbar .logo img,
+  .nav-inner .logo img {
+    height: 90px !important;
     width: auto !important;
-    max-width: 50px !important;
+    max-width: 200px !important;
   }
 
-  /* عرض القائمة الجانبية  */
-  .mobile-menu {
-    padding: 18px 16px !important;
-  }
-
-  /* ارتفاع النافبار */
   .nav-inner {
     min-height: 65px;
     padding: 0 15px !important;
   }
 
-  /* زر المنيو (الهامبرغر) */
   .menu-btn {
     display: inline-flex !important;
     align-items: center;
     justify-content: center;
-    padding: 7px 7px !important;
+    padding: 7px !important;
   }
 }
 
 @media (max-width: 768px) {
-  .logo img {
-    height: 200px !important;
+  /* 👇 لوقو الهيدر فقط على الهواتف 👇 */
+  .navbar .logo img,
+  .nav-inner .logo img {
+    height: 47px !important;
     max-width: 250px !important;
   }
 
@@ -1471,35 +1465,37 @@ main, .section, .service-list {
     gap: 10px !important;
   }
 
-  /* تصغير زر اللغة (العربية) */
   .nav-actions > div > button:first-child {
     padding: 6px 10px !important;
     font-size: 12px !important;
   }
 
-  /* تصغير أيقونة المنيو */
   .menu-btn svg {
-    width: 35px !important;
-    height: 35px !important;
+    width: 32px !important;
+    height: 32px !important;
   }
 
-  /* الشريط العلوي (topbar) - تصغير الحشوات */
-  .topbar-inner {
-    padding: 6px 12px !important;
-    gap: 6px 10px !important;
-    font-size: 12px !important;
+  /* 👇 لوقو الفوتر فقط على الهواتف (تحكم فيه لحالك من هنا) 👇 */
+  .footer-logo-wrapper img,
+  footer .logo img {
+    height: 100px !important;   /* 👈 كبّر أو صغّر لوقو الفوتر من هون */
+    width: auto !important;
+    max-width: 350px !important;
+    margin-top: 0 !important;
   }
 }
 
 @media (max-width: 400px) {
-  .logo img {
-    height: 100px !important;
-    max-width: 200px !important;
+  /* 👇 لوقو الهيدر للشاشات الصغيرة جداً 👇 */
+  .navbar .logo img,
+  .nav-inner .logo img {
+    height: 40px !important;
+    max-width: 400px !important;
   }
 
   .nav-inner {
     min-height: 54px;
-    padding: 0 8px !important;
+    padding: 0 10px !important;
   }
 
   .nav-actions {
@@ -1507,12 +1503,19 @@ main, .section, .service-list {
   }
 
   .nav-actions > div > button:first-child {
-    padding: 7px 7px !important;
-    font-size: 10px !important;
+    padding: 6px 8px !important;
+    font-size: 11px !important;
   }
 
   .menu-btn svg {
-    width: 35px !important;
-    height: 35px !important;
+    width: 28px !important;
+    height: 28px !important;
+  }
+
+  /* 👇 لوقو الفوتر للشاشات الصغيرة جداً 👇 */
+  .footer-logo-wrapper img,
+  footer .logo img {
+    height: 70px !important;   /* 👈 كبّر أو صغّر لوقو الفوتر من هون */
+    max-width: 400px !important;
   }
 }
