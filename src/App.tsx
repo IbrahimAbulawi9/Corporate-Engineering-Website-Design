@@ -3,6 +3,13 @@ import logoImg from "./images/logo.png";
 
 
 
+
+
+import projectHeroImg from "./images/الصور الرئيسية/project.jpeg";
+
+
+
+
 import commercialCertImg from "./images/شهادات/شهادة تسجيل اسم تجاري.png";
 
 
@@ -10,8 +17,11 @@ import commercialCertImg from "./images/شهادات/شهادة تسجيل اس�
 import certImg from "./images/شهادات/شهادة تصنيف.png";
 
 
-// 👇 استيراد صورة المدير التنفيذي 👇
+// 👇 صور الفريق 👇
 import maherImg from "./images/الفريق التنفيذي/المدير التنفيذي.jpeg";
+
+
+import adminManagerImg from "./images/الفريق التنفيذي/المدير الإداري.jpeg";
 
 // 👇 استيراد صورة مدير المشروع (خالد) 👇
 import anasImg from "./images/الفريق التنفيذي/مدير مشروع.jpeg";
@@ -181,7 +191,7 @@ const LangContext = createContext<Lang>("ar");
 const useLang = () => useContext(LangContext);
 
 const images = {
-  hero: "https://images.unsplash.com/photo-1726087163038-2910e4de29e5?auto=format&fit=crop&w=2000&q=88",
+  hero: projectHeroImg,
   construction: "https://images.unsplash.com/photo-1726087165132-d64b2401728a?auto=format&fit=crop&w=1400&q=86",
   team: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1400&q=86",
   concrete: "https://images.unsplash.com/photo-1508450859948-4e04fabaa4ea?auto=format&fit=crop&w=1200&q=86",
@@ -334,7 +344,7 @@ const dictionary = {
     companyPageText: "Meet the team and commitments behind every Al-Rafaiah project.",
     leadershipEyebrow: "Team", leadershipTitle: "Led by experience. United by purpose.",
     leadershipText: "Our leadership team brings deep local knowledge and multidisciplinary project expertise.",
-    teamRoles: ["Company General Manager", "Company Accountant", "Project Manager Engineer", "Project Manager Engineer"],
+    teamRoles: ["Company General Manager", "Administrative Manager", "Company Accountant", "Project Manager Engineer", "Project Manager Engineer"],
     execLeadership: "Executive Team",
    
     // News page
@@ -568,7 +578,7 @@ const dictionary = {
     companyPageText: "تعرّف على الفريق والالتزامات وراء كل مشروع من مشاريع الرفايعة.",
     leadershipEyebrow: "الفريق", leadershipTitle: "قيادة بالخبرة. ووحدة بالهدف.",
     leadershipText: "يجمع فريق قيادتنا بين المعرفة المحلية العميقة والخبرة متعددة التخصصات في المشاريع.",
-    teamRoles: ["المدير العام الشركة","محاسب الشركة","مهندس مدير مشروع","مهندس مدير مشروع"],
+    teamRoles: ["المدير العام الشركة", "المدير الإداري", "محاسب الشركة", "مهندس مدير مشروع", "مهندس مدير مشروع"],
     execLeadership: "الفريق التنفيذي",
     
     // News page
@@ -1485,35 +1495,86 @@ function Stats() {
 function ProjectCard({ project, large = false, onClickOverride, isListingPage = false }: { project: Project; large?: boolean; onClickOverride?: () => void; isListingPage?: boolean }) {
   const lang = useLang();
   const t = dictionary[lang];
-  
+  const [zoom, setZoom] = useState(false);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setZoom(false);
+    };
+    if (zoom) window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [zoom]);
+
+  const handleClick = () => {
+    if (isListingPage) {
+      setZoom(true);
+    } else if (onClickOverride) {
+      onClickOverride();
+    } else {
+      go("project-detail");
+    }
+  };
+
   return (
-    <article 
-      className={`project-card ${large ? "project-large" : ""}`} 
-      onClick={isListingPage ? undefined : (onClickOverride || (() => go("project-detail")))}
-      style={isListingPage ? { cursor: "default" } : {}}
-    >
-      <img src={project.image} alt={project.name[lang]} />
-      <div className="project-shade" />
-      
-      {/* 👇 تغيير كلمة الحالة إلى "مكتمل" في الصفحة الرئيسية فقط 👇 */}
-      {!isListingPage && <div className="project-status">{t.catCompleted}</div>}
-      
-      <div className="project-info">
-        <span>{project.type[lang]}</span> 
-        <h3>{project.name[lang]}</h3>
-        <p><Icon name="map" size={16} /> {project.place[lang]}، {t.jordan}</p>
-        
-        {/* 👇 تكبير السهم في الصفحة الرئيسية فقط 👇 */}
-        {!isListingPage && (
-          <button 
-            aria-label={`View ${project.name[lang]}`} 
-            style={{ width: '50px', height: '50px' }} /* 👈 تكبير حجم الزر نفسه */
+    <>
+      <article
+        className={`project-card ${large ? "project-large" : ""}`}
+        onClick={handleClick}
+        style={{ cursor: "pointer" }}
+      >
+        <img src={project.image} alt={project.name[lang]} />
+        <div className="project-shade" />
+
+        {!isListingPage && <div className="project-status">{t.catCompleted}</div>}
+
+        <div className="project-info">
+          <span>{project.type[lang]}</span>
+          <h3>{project.name[lang]}</h3>
+          <p><Icon name="map" size={16} /> {project.place[lang]}، {t.jordan}</p>
+
+          {!isListingPage && (
+            <button
+              aria-label={`View ${project.name[lang]}`}
+              style={{ width: "50px", height: "50px" }}
+            >
+              <Icon name="arrow" size={28} />
+            </button>
+          )}
+        </div>
+      </article>
+
+      {zoom && (
+        <div
+          className="lightbox-overlay"
+          onClick={(e) => {
+            e.stopPropagation();
+            setZoom(false);
+          }}
+        >
+          <div
+            className="lightbox-content"
+            onClick={(e) => e.stopPropagation()}
           >
-            <Icon name="arrow" size={28} /> {/* 👈 تكبير حجم السهم بداخله */}
-          </button>
-        )}
-      </div>
-    </article>
+            <button
+              className="lightbox-close"
+              onClick={(e) => {
+                e.stopPropagation();
+                setZoom(false);
+              }}
+              aria-label="Close"
+            >
+              <Icon name="close" size={26} />
+            </button>
+
+            <img
+              src={project.image}
+              alt={project.name[lang]}
+              className="lightbox-img"
+            />
+          </div>
+        </div>
+      )}
+    </>
   );
 }
 
@@ -1932,12 +1993,15 @@ function CompanyPage() {
   
   // تعريف الأشخاص مع أدوارهم وصورهم (الصورة اختيارية)
   // تعريف الأشخاص مع أدوارهم وصورهم
-  const maher: [string, string, string] = ["Maher Al-Rafaiah", t.teamRoles[0], maherImg];
-  const anasRafaiah: [string, string, string?] = ["Anas Al-Rafaiah", t.teamRoles[2], anasImg];
-  const anasRawashdeh: [string, string, string?] = ["Anas Al-Rawashdeh", t.teamRoles[3], anas2Img];
-  const moataz: [string, string, string?] = ["Moataz Abu Sanobar", t.teamRoles[1], moatazImg];
+  // تعريف الأشخاص مع أدوارهم وصورهم (الصورة اختيارية)
+const maher: [string, string, string] = ["Maher Al-Rafaiah", t.teamRoles[0], maherImg];
+const adminManager: [string, string, string] = ["Samer AbuLawi", t.teamRoles[1], adminManagerImg];
+const moataz: [string, string, string?] = ["Moataz Abu Sanobar", t.teamRoles[2], moatazImg];
+const anasRafaiah: [string, string, string?] = ["Anas Al-Rafaiah", t.teamRoles[3], anasImg];
+const anasRawashdeh: [string, string, string?] = ["Anas Al-Rawashdeh", t.teamRoles[4], anas2Img];
 
-  const team: [string, string, string?][] = [maher, anasRafaiah, anasRawashdeh, moataz];
+// إذا بدك المدير الإداري يجي ثاني واحد مباشرة بعد المدير العام:
+const team: [string, string, string?][] = [maher, anasRafaiah, anasRawashdeh, adminManager, moataz];
 
   return (
     <main>
