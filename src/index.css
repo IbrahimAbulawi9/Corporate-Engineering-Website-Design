@@ -1629,3 +1629,36 @@ main, .section, .service-list {
   .lightbox-close { top: -44px; left: 0; width: 38px; height: 38px; }
   .lightbox-img { max-height: 70vh; }
 }
+
+
+
+
+
+
+/* ===== إظهار صور الفريق كاملة بدون قص على الهواتف ===== */
+@media (max-width: 768px) {
+  .team-grid .portrait {
+    height: auto !important;
+    min-height: 0 !important;
+    display: block !important;
+    background: transparent !important;
+    overflow: visible !important;
+  }
+
+  .team-grid .portrait img,
+  .team-grid article img {
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    object-position: center top !important;
+    display: block !important;
+    border-radius: 6px;
+  }
+}
+
+
+
+
+
+
