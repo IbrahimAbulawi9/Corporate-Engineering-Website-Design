@@ -846,10 +846,7 @@ const projects: Project[] = [
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: eduImg8,
     album: { en: "Zainab Secondary School", ar: "مدرسة زينب الثانوية للبنات" } },
 
-    { name: { en: "Zainab Secondary School", ar: "مدرسة زينب الثانوية للبنات" },
-    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
-    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: eduImg1,
-    album: { en: "Zainab Secondary School", ar: "مدرسة زينب الثانوية للبنات" } },
+    
 
 
 
