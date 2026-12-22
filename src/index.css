@@ -1662,3 +1662,50 @@ main, .section, .service-list {
 
 
 
+/* ===== تكبير نص البحث وأيقونة المكبر ===== */
+.search-bar label {
+  min-height: 68px !important;
+  padding: 0 22px !important;
+  gap: 16px !important;
+}
+
+.search-bar input {
+  height: 64px !important;
+  font-size: 24px !important;
+  font-weight: 600 !important;
+  color: #13211d !important;
+}
+
+.search-bar input::placeholder {
+  font-size: 24px !important;
+  font-weight: 600 !important;
+  color: #374151 !important;
+  opacity: 1 !important;
+}
+
+/* تكبير أيقونة المكبر */
+.search-bar svg {
+  width: 38px !important;
+  height: 38px !important;
+  flex-shrink: 0 !important;
+}
+
+/* على الهواتف تصغير بسيط عشان ما يخرب الشكل */
+@media (max-width: 768px) {
+  .search-bar label {
+    min-height: 56px !important;
+    padding: 0 14px !important;
+    gap: 10px !important;
+  }
+  .search-bar input {
+    height: 52px !important;
+    font-size: 18px !important;
+  }
+  .search-bar input::placeholder {
+    font-size: 18px !important;
+  }
+  .search-bar svg {
+    width: 28px !important;
+    height: 28px !important;
+  }
+}

@@ -54,7 +54,16 @@ import arabBankImg4 from "./images/قطاع مصرفي/البنك العربي �
 import arabBankImg5 from "./images/قطاع مصرفي/البنك العربي الاسلامي سحاب/5.jpeg";
 import arabBankImg6 from "./images/قطاع مصرفي/البنك العربي الاسلامي سحاب/6.jpeg";
 import arabBankImg7 from "./images/قطاع مصرفي/البنك العربي الاسلامي سحاب/7.jpeg";
-
+import arabBankImg8 from "./images/قطاع مصرفي/البنك العربي الاسلامي سحاب/8.jpeg";
+import arabBankImg9 from "./images/قطاع مصرفي/البنك العربي الاسلامي سحاب/9.jpeg";
+import arabBankImg10 from "./images/قطاع مصرفي/البنك العربي الاسلامي سحاب/10.jpeg";
+import arabBankImg11 from "./images/قطاع مصرفي/البنك العربي الاسلامي سحاب/11.jpeg";
+import arabBankImg12 from "./images/قطاع مصرفي/البنك العربي الاسلامي سحاب/12.jpeg";
+import arabBankImg13 from "./images/قطاع مصرفي/البنك العربي الاسلامي سحاب/13.jpeg";
+import arabBankImg14 from "./images/قطاع مصرفي/البنك العربي الاسلامي سحاب/14.jpeg";
+import arabBankImg15 from "./images/قطاع مصرفي/البنك العربي الاسلامي سحاب/15.jpeg";
+import arabBankImg16 from "./images/قطاع مصرفي/البنك العربي الاسلامي سحاب/16.jpeg";
+import arabBankImg17 from "./images/قطاع مصرفي/البنك العربي الاسلامي سحاب/17.jpeg";
 
 
 
@@ -129,6 +138,7 @@ import healthImg4 from "./images/قطاع حكومي/مركز الرقيم ال�
 import healthImg5 from "./images/قطاع حكومي/مركز الرقيم الصحي/5.jpeg";
 import healthImg6 from "./images/قطاع حكومي/مركز الرقيم الصحي/6.jpeg";
 import healthImg7 from "./images/قطاع حكومي/مركز الرقيم الصحي/7.jpeg";
+import healthImg8 from "./images/قطاع حكومي/مركز الرقيم الصحي/8.jpeg";
 
 
 
@@ -152,6 +162,7 @@ import resImg1 from "./images/قطاع حكومي/سكن قضاة معان/1.jpe
 import resImg2 from "./images/قطاع حكومي/سكن قضاة معان/2.jpg";
 import resImg3 from "./images/قطاع حكومي/سكن قضاة معان/3.jpg";
 import resImg4 from "./images/قطاع حكومي/سكن قضاة معان/4.jpg";
+import resImg5 from "./images/قطاع حكومي/سكن قضاة معان/5.jpeg";
 
 
 
@@ -344,7 +355,12 @@ const dictionary = {
     companyPageText: "Meet the team and commitments behind every Al-Rafaiah project.",
     leadershipEyebrow: "Team", leadershipTitle: "Led by experience. United by purpose.",
     leadershipText: "Our leadership team brings deep local knowledge and multidisciplinary project expertise.",
-    teamRoles: ["Company General Manager", "Administrative Manager", "Company Accountant", "Project Manager Engineer", "Project Manager Engineer"],
+    teamRoles: [
+  "General Manager",
+  "Projects Manager",
+  "Engineering Director",
+  "Financial Manager",
+],
     execLeadership: "Executive Team",
    
     // News page
@@ -578,7 +594,12 @@ const dictionary = {
     companyPageText: "تعرّف على الفريق والالتزامات وراء كل مشروع من مشاريع الرفايعة.",
     leadershipEyebrow: "الفريق", leadershipTitle: "قيادة بالخبرة. ووحدة بالهدف.",
     leadershipText: "يجمع فريق قيادتنا بين المعرفة المحلية العميقة والخبرة متعددة التخصصات في المشاريع.",
-    teamRoles: ["المدير العام الشركة", "المدير الإداري", "محاسب الشركة", "مهندس مدير مشروع", "مهندس مدير مشروع"],
+    teamRoles: [
+  "مدير العام",
+  "مدير المشاريع",
+  "مدير الهندسة",
+  "مدير المالي",
+],
     execLeadership: "الفريق التنفيذي",
     
     // News page
@@ -758,7 +779,6 @@ const projects: Project[] = [
 
 
 
-
   // 👇 مشاريع البنك العربي الإسلامي (سحاب) 👇
   { name: { en: "Arab Islamic Bank - Sahab - Main", ar: "البنك العربي الإسلامي - سحاب" },
     place: { en: "Amman", ar: "عمان" }, type: { en: "Banking", ar: "قطاع مصرفي" },
@@ -795,12 +815,57 @@ const projects: Project[] = [
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: arabBankImg7,
     album: { en: "Arab Islamic Bank Sahab", ar: "البنك العربي الإسلامي - سحاب" } },
 
+  { name: { en: "Arab Islamic Bank - Sahab - View 7", ar: "البنك العربي الإسلامي - سحاب" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Banking", ar: "قطاع مصرفي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: arabBankImg8,
+    album: { en: "Arab Islamic Bank Sahab", ar: "البنك العربي الإسلامي - سحاب" } },
+
+    { name: { en: "Arab Islamic Bank - Sahab - View 7", ar: "البنك العربي الإسلامي - سحاب" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Banking", ar: "قطاع مصرفي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: arabBankImg9,
+    album: { en: "Arab Islamic Bank Sahab", ar: "البنك العربي الإسلامي - سحاب" } },
+
+    { name: { en: "Arab Islamic Bank - Sahab - View 7", ar: "البنك العربي الإسلامي - سحاب" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Banking", ar: "قطاع مصرفي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: arabBankImg10,
+    album: { en: "Arab Islamic Bank Sahab", ar: "البنك العربي الإسلامي - سحاب" } },
+
+    { name: { en: "Arab Islamic Bank - Sahab - View 7", ar: "البنك العربي الإسلامي - سحاب" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Banking", ar: "قطاع مصرفي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: arabBankImg11,
+    album: { en: "Arab Islamic Bank Sahab", ar: "البنك العربي الإسلامي - سحاب" } },
 
 
+    { name: { en: "Arab Islamic Bank - Sahab - View 7", ar: "البنك العربي الإسلامي - سحاب" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Banking", ar: "قطاع مصرفي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: arabBankImg12,
+    album: { en: "Arab Islamic Bank Sahab", ar: "البنك العربي الإسلامي - سحاب" } },
 
 
+    { name: { en: "Arab Islamic Bank - Sahab - View 7", ar: "البنك العربي الإسلامي - سحاب" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Banking", ar: "قطاع مصرفي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: arabBankImg13,
+    album: { en: "Arab Islamic Bank Sahab", ar: "البنك العربي الإسلامي - سحاب" } },
 
+    { name: { en: "Arab Islamic Bank - Sahab - View 7", ar: "البنك العربي الإسلامي - سحاب" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Banking", ar: "قطاع مصرفي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: arabBankImg14,
+    album: { en: "Arab Islamic Bank Sahab", ar: "البنك العربي الإسلامي - سحاب" } },
 
+    { name: { en: "Arab Islamic Bank - Sahab - View 7", ar: "البنك العربي الإسلامي - سحاب" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Banking", ar: "قطاع مصرفي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: arabBankImg15,
+    album: { en: "Arab Islamic Bank Sahab", ar: "البنك العربي الإسلامي - سحاب" } },
+
+  { name: { en: "Arab Islamic Bank - Sahab - View 7", ar: "البنك العربي الإسلامي - سحاب" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Banking", ar: "قطاع مصرفي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: arabBankImg16,
+    album: { en: "Arab Islamic Bank Sahab", ar: "البنك العربي الإسلامي - سحاب" } },
+
+  { name: { en: "Arab Islamic Bank - Sahab - View 7", ar: "البنك العربي الإسلامي - سحاب" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Banking", ar: "قطاع مصرفي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: arabBankImg17,
+    album: { en: "Arab Islamic Bank Sahab", ar: "البنك العربي الإسلامي - سحاب" } },
 
 
 
@@ -947,7 +1012,13 @@ const projects: Project[] = [
     place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: healthImg7,
     album: { en: "Al-Raqeem Health Center", ar: "مركز الرقيم الصحي الشامل" } }, // 👈 تم إضافة الألبوم
+  
 
+
+  { name: { en: "Zisar Project", ar: "مركز الرقيم الصحي الشامل" },
+    place: { en: "Amman", ar: "عمان" }, type: { en: "Government", ar: "قطاع حكومي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: healthImg8,
+    album: { en: "Al-Raqeem Health Center", ar: "مركز الرقيم الصحي الشامل" } }, // 👈 تم إضافة الألبوم
 
 
 
@@ -999,6 +1070,13 @@ const projects: Project[] = [
     place: { en: "Ma'an", ar: "معان" }, type: { en: "Government", ar: "قطاع حكومي" },
     year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: resImg2, featured: true,
     album: { en: "Maan Judges Housing", ar: "سكن قضاة معان" } },
+
+
+  { name: { en: "Ma'an Judges Housing - Right Wing", ar: "سكن قضاة معان" },
+    place: { en: "Ma'an", ar: "معان" }, type: { en: "Government", ar: "قطاع حكومي" },
+    year: "2024", status: { en: "Completed", ar: "مكتمل" }, image: resImg5,
+    album: { en: "Maan Judges Housing", ar: "سكن قضاة معان" } },
+  
 
 
 
@@ -1893,7 +1971,7 @@ function ProjectsPage({ initialFilter }: { initialFilter?: string | null }) {
   return (
     <main>
       
-      <section className="section project-listing" style={{ paddingTop: "60px" }}> {/* 👈 تقليل المسافة العلوية للقسم */}
+      <section className="section project-listing" style={{ paddingTop: "50px" }}> {/* 👈 تقليل المسافة العلوية للقسم */}
   <div className="container">
              <div className="search-bar" style={{ marginBottom: "40px" }}>
             <label style={{ width: "100%" }}>
@@ -1992,13 +2070,11 @@ function CompanyPage() {
   // تعريف الأشخاص مع أدوارهم وصورهم
   // تعريف الأشخاص مع أدوارهم وصورهم (الصورة اختيارية)
 const maher: [string, string, string] = ["Maher Al-Rafaiah", t.teamRoles[0], maherImg];
-const adminManager: [string, string, string] = ["Samer AbuLawi", t.teamRoles[1], adminManagerImg];
-const moataz: [string, string, string?] = ["Moataz Abu Sanobar", t.teamRoles[2], moatazImg];
-const anasRafaiah: [string, string, string?] = ["Anas Al-Rafaiah", t.teamRoles[3], anasImg];
-const anasRawashdeh: [string, string, string?] = ["Anas Al-Rawashdeh", t.teamRoles[4], anas2Img];
+const anasRafaiah: [string, string, string?] = ["Anas Al-Rafaiah", t.teamRoles[1], anasImg];
+const anasRawashdeh: [string, string, string?] = ["Anas Al-Rawashdeh", t.teamRoles[2], anas2Img];
+const moataz: [string, string, string?] = ["Moataz Abu Sanobar", t.teamRoles[3], moatazImg];
 
-// إذا بدك المدير الإداري يجي ثاني واحد مباشرة بعد المدير العام:
-const team: [string, string, string?][] = [maher, anasRafaiah, anasRawashdeh, adminManager, moataz];
+const team: [string, string, string?][] = [maher, anasRafaiah, anasRawashdeh, moataz];
 
   return (
     <main>
