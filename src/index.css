@@ -138,7 +138,7 @@ img { display: block; width: 100%; }
   padding: 0 0 14px; 
   color: #78817e; 
   font-size: 13px !important; /* 👈 كبرنا حجم الخط هنا */
-  font-weight: 1600; /* 👈 زدنا سماكة الخط ليكون أوضح */
+  font-weight: 1800; /* 👈 زدنا سماكة الخط ليكون أوضح */
   white-space: nowrap; 
   position: relative; 
 }
@@ -1707,5 +1707,23 @@ main, .section, .service-list {
   .search-bar svg {
     width: 28px !important;
     height: 28px !important;
+  }
+}
+
+
+
+
+
+/* ===== تكبير كلمات الفلاتر على الهواتف فقط ===== */
+@media (max-width: 768px) {
+  .filter-row {
+    gap: 13px !important; /* تقليل الفراغ بين الأعمدة حتى تكبر الكلمات بدون ما تنضغط */
+  }
+
+  .filter-row button {
+    font-weight: 1800 !important;  /* خط عريض وواضح */
+    padding: 15px 4px !important;
+    line-height: 1.4 !important;
+    white-space: normal !important;
   }
 }
